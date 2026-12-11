@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trọn Bộ Câu 81–100 · Anthropic CCA-F Practice Set (Lesson 5)</title>
+<style>
+    :root {
+        --bg: #f4f6f9;
+        --card-bg: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --primary: #2563eb;
+        --primary-soft: #eff6ff;
+        --success: #15803d;
+        --success-bg: #f0fdf4;
+        --success-border: #86efac;
+        --danger: #b91c1c;
+        --danger-bg: #fef2f2;
+        --danger-border: #fca5a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+    .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+    }
+    header.hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: #fff;
+        padding: 28px 24px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    header.hero h1 {
+        margin: 0 0 8px;
+        font-size: 1.55rem;
+        line-height: 1.3;
+    }
+    header.hero p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+    }
+    .complete-banner {
+        background: var(--success-bg);
+        border: 1px solid var(--success-border);
+        color: var(--success);
+        padding: 13px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 0.92rem;
+    }
+    .toolbar {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .toolbar-top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+    .search-input {
+        flex: 1 1 260px;
+        padding: 9px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.92rem;
+    }
+    .toolbar-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .btn {
+        padding: 8px 13px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .btn:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+    .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+    }
+    .btn-primary:hover {
+        background: #1d4ed8;
+    }
+    .stats-bar {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-bottom: 10px;
+    }
+    .nav-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .nav-chip {
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid transparent;
+    }
+    .nav-chip:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+    .nav-chip.done-correct {
+        background: var(--success-bg);
+        color: var(--success);
+        border-color: var(--success-border);
+    }
+    .nav-chip.done-wrong {
+        background: var(--danger-bg);
+        color: var(--danger);
+        border-color: var(--danger-border);
+    }
+    .question-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        scroll-margin-top: 155px;
+    }
+    .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+    .q-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    .q-number {
+        background: #0f172a;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.88rem;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .q-sub {
+        font-size: 0.82rem;
+        color: var(--muted);
+        background: #f1f5f9;
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+    .q-topic {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: var(--primary-soft);
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .status-pill {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: var(--muted);
+    }
+    .status-pill.correct {
+        background: var(--success-bg);
+        color: var(--success);
+    }
+    .status-pill.wrong {
+        background: var(--danger-bg);
+        color: var(--danger);
+    }
+    .en-question {
+        font-size: 0.98rem;
+        color: #0f172a;
+        margin-bottom: 16px;
+    }
+    .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+    .option-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+        background: #fff;
+    }
+    .option-item:hover {
+        border-color: #93c5fd;
+        background: #f8fafc;
+    }
+    .option-item input[type="radio"] {
+        display: none;
+    }
+    .opt-badge {
+        flex: 0 0 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.88rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+    }
+    .opt-text {
+        font-size: 0.94rem;
+        color: #1e293b;
+    }
+    .option-item.selected-correct {
+        border-color: var(--success-border);
+        background: var(--success-bg);
+    }
+    .option-item.selected-correct .opt-badge {
+        background: var(--success);
+        color: #fff;
+    }
+    .option-item.selected-wrong {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+    }
+    .option-item.selected-wrong .opt-badge {
+        background: var(--danger);
+        color: #fff;
+    }
+    .option-item.reveal-correct {
+        border-color: var(--success-border);
+        background: var(--success-bg);
+    }
+    .option-item.reveal-correct .opt-badge {
+        background: var(--success);
+        color: #fff;
+    }
+    .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+    .btn-toggle {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border: 1px solid #bfdbfe;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+    }
+    .btn-toggle:hover {
+        background: #dbeafe;
+    }
+    .quick-feedback {
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+    .answer-panel {
+        margin-top: 16px;
+        padding: 18px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+    }
+    .answer-banner {
+        background: var(--success-bg);
+        border: 1px solid var(--success-border);
+        color: var(--success);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.96rem;
+        margin-bottom: 14px;
+    }
+    .explain-block {
+        margin-bottom: 14px;
+    }
+    .explain-block:last-child {
+        margin-bottom: 0;
+    }
+    .explain-block h4 {
+        margin: 0 0 6px;
+        font-size: 0.92rem;
+        color: #0f172a;
+    }
+    .explain-block p {
+        margin: 0;
+        font-size: 0.91rem;
+        color: #334155;
+    }
+    .vi-options-list, .wrong-list {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 0.91rem;
+        color: #334155;
+    }
+    .vi-options-list li, .wrong-list li {
+        margin-bottom: 6px;
+    }
+    .vi-opt-correct {
+        color: var(--success);
+        font-weight: 600;
+    }
+    .tag-correct {
+        display: inline-block;
+        background: var(--success);
+        color: #fff;
+        font-size: 0.74rem;
+        padding: 1px 7px;
+        border-radius: 4px;
+        margin-left: 6px;
+    }
+    footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 32px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header class="hero">
+        <h1>Trọn Bộ 20 Câu Hỏi Luyện Tập Anthropic CCA-F (Câu 81–100)</h1>
+        <p>Bộ đề Lesson 5 (1/20 – 20/20) · Tự chấm điểm tương tác, bản dịch tiếng Việt chuẩn xác và giải thích chi tiết từng phương án</p>
+    </header>
+
+    <div class="complete-banner">
+        <strong>✓ Đã hoàn thiện đầy đủ 20/20 câu (Câu 81 – Câu 100):</strong> Đã bổ sung đầy đủ Câu 82 (2/20), Câu 83 (3/20) và Câu 84 (4/20) vào đúng thứ tự liên tục từ Câu 81 đến Câu 100.
+    </div>
+
+    <div class="toolbar">
+        <div class="toolbar-top">
+            <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm từ khóa (VD: Grep, temporal, coordinator, parallel, plan mode, --resume, tool_choice, schema...)" oninput="filterQuestions()">
+            <div class="toolbar-btns">
+                <button type="button" class="btn btn-primary" onclick="toggleAllAnswers(true)">Mở tất cả Đáp án</button>
+                <button type="button" class="btn" onclick="toggleAllAnswers(false)">Đóng tất cả Đáp án</button>
+                <button type="button" class="btn" onclick="resetSelections()">Xóa lựa chọn</button>
+            </div>
+        </div>
+        <div class="stats-bar" id="statsBar">Đã trả lời: <strong>0 / 20</strong> câu · Đúng: <strong>0</strong> câu</div>
+        <div class="nav-grid">
+            <a href="#q81" class="nav-chip" id="nav-q81" title="Câu 81 (1/20)">Câu 81</a><a href="#q82" class="nav-chip" id="nav-q82" title="Câu 82 (2/20)">Câu 82</a><a href="#q83" class="nav-chip" id="nav-q83" title="Câu 83 (3/20)">Câu 83</a><a href="#q84" class="nav-chip" id="nav-q84" title="Câu 84 (4/20)">Câu 84</a><a href="#q85" class="nav-chip" id="nav-q85" title="Câu 85 (5/20)">Câu 85</a><a href="#q86" class="nav-chip" id="nav-q86" title="Câu 86 (6/20)">Câu 86</a><a href="#q87" class="nav-chip" id="nav-q87" title="Câu 87 (7/20)">Câu 87</a><a href="#q88" class="nav-chip" id="nav-q88" title="Câu 88 (8/20)">Câu 88</a><a href="#q89" class="nav-chip" id="nav-q89" title="Câu 89 (9/20)">Câu 89</a><a href="#q90" class="nav-chip" id="nav-q90" title="Câu 90 (10/20)">Câu 90</a><a href="#q91" class="nav-chip" id="nav-q91" title="Câu 91 (11/20)">Câu 91</a><a href="#q92" class="nav-chip" id="nav-q92" title="Câu 92 (12/20)">Câu 92</a><a href="#q93" class="nav-chip" id="nav-q93" title="Câu 93 (13/20)">Câu 93</a><a href="#q94" class="nav-chip" id="nav-q94" title="Câu 94 (14/20)">Câu 94</a><a href="#q95" class="nav-chip" id="nav-q95" title="Câu 95 (15/20)">Câu 95</a><a href="#q96" class="nav-chip" id="nav-q96" title="Câu 96 (16/20)">Câu 96</a><a href="#q97" class="nav-chip" id="nav-q97" title="Câu 97 (17/20)">Câu 97</a><a href="#q98" class="nav-chip" id="nav-q98" title="Câu 98 (18/20)">Câu 98</a><a href="#q99" class="nav-chip" id="nav-q99" title="Câu 99 (19/20)">Câu 99</a><a href="#q100" class="nav-chip" id="nav-q100" title="Câu 100 (20/20)">Câu 100</a>
+        </div>
+    </div>
+
+    <main id="questionsContainer">
+        
+    <article class="question-card" id="q81" data-search="claude agent sdk · built-in tools (grep vs glob, read, bash) you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers. an engineer asks the agent to find all files in the monorepo that import the @company/auth package to understand how authentication is used across services.
+
+which built-in tool is most appropriate for this task? bạn đang xây dựng các công cụ hỗ trợ năng suất lập trình viên bằng claude agent sdk. agent giúp kỹ sư khám phá các codebase chưa quen thuộc, hiểu hệ thống cũ, sinh mã mẫu (boilerplate) và tự động hóa các tác vụ lặp lại. nó dùng các công cụ tích hợp sẵn (read, write, bash, grep, glob) và tích hợp với các máy chủ model context protocol (mcp). một kỹ sư yêu cầu agent tìm tất cả các file trong monorepo có import gói @company/auth để hiểu cách xác thực được sử dụng xuyên suốt các dịch vụ.
+
+công cụ tích hợp sẵn nào phù hợp nhất cho tác vụ này?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 81</span>
+                <span class="q-sub">Hiển thị 1/20 trên trang</span>
+                <span class="q-topic">Claude Agent SDK · Built-in Tools (Grep vs Glob, Read, Bash)</span>
+            </div>
+            <span class="status-pill" id="status-q81">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. An engineer asks the agent to find all files in the monorepo that import the @company/auth package to understand how authentication is used across services.<br><br>Which built-in tool is most appropriate for this task?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="81" data-opt="A" data-correct="false">
+            <input type="radio" name="q_81" value="A" onchange="selectOption(81, 'A', 'C')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Read, starting with package.json files to trace dependency declarations</span>
+        </label>
+        
+        <label class="option-item" data-q="81" data-opt="B" data-correct="false">
+            <input type="radio" name="q_81" value="B" onchange="selectOption(81, 'B', 'C')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Glob, to find files with “auth” in their filename or path</span>
+        </label>
+        
+        <label class="option-item" data-q="81" data-opt="C" data-correct="true">
+            <input type="radio" name="q_81" value="C" onchange="selectOption(81, 'C', 'C')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Grep, to search for the import statement pattern across file contents</span>
+        </label>
+        
+        <label class="option-item" data-q="81" data-opt="D" data-correct="false">
+            <input type="radio" name="q_81" value="D" onchange="selectOption(81, 'D', 'C')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Bash, to execute find. -type d -name “*auth*” and explore matching directories</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(81)" id="btn-q81">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q81"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q81" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: C</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang xây dựng các công cụ hỗ trợ năng suất lập trình viên bằng Claude Agent SDK. Agent giúp kỹ sư khám phá các codebase chưa quen thuộc, hiểu hệ thống cũ, sinh mã mẫu (boilerplate) và tự động hóa các tác vụ lặp lại. Nó dùng các công cụ tích hợp sẵn (Read, Write, Bash, Grep, Glob) và tích hợp với các máy chủ Model Context Protocol (MCP). Một kỹ sư yêu cầu agent tìm tất cả các file trong monorepo có import gói @company/auth để hiểu cách xác thực được sử dụng xuyên suốt các dịch vụ.<br><br>Công cụ tích hợp sẵn nào phù hợp nhất cho tác vụ này?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Read, bắt đầu với các file package.json để lần theo khai báo phụ thuộc</li><li><strong>B.</strong> Glob, để tìm các file có chữ “auth” trong tên file hoặc đường dẫn</li><li class="vi-opt-correct"><strong>C.</strong> Grep, để tìm kiếm mẫu câu lệnh import xuyên suốt nội dung bên trong các file <span class="tag-correct">Đáp án đúng</span></li><li><strong>D.</strong> Bash, để thực thi lệnh find thư mục khớp “*auth*” và khảo sát các thư mục tương ứng</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án C đúng?</h4>
+                <p>Để tìm tất cả các file thực sự import gói @company/auth trong monorepo, agent cần quét nội dung bên trong mã nguồn để khớp mẫu câu lệnh import (như import ... from &#x27;@company/auth&#x27; hoặc require(&#x27;@company/auth&#x27;)). Grep được thiết kế chuyên biệt để tìm kiếm mẫu chuỗi/biểu thức bên trong nội dung file trên toàn bộ codebase một cách nhanh chóng và trực tiếp.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Read chỉ đọc từng file cụ thể; việc dò từ package.json không liệt kê trực tiếp mọi file mã nguồn đang import @company/auth để sử dụng xác thực.</li><li>B sai: Glob khớp theo tên file hoặc đường dẫn, nên sẽ bỏ sót những file có tên bình thường (như user-service.ts hay billing.py) nhưng bên trong có import @company/auth.</li><li>D sai: Chạy lệnh find tìm thư mục chứa *auth* chỉ tìm theo tên thư mục chứ không quét nội dung import bên trong từng file nguồn.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q82" data-search="multi-agent research · temporal metadata &amp; trend interpretation you are building a multi-agent research system using the claude agent sdk. a coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. the system researches topics and produces comprehensive, cited reports.
+
+when researching “renewable energy adoption,” the web search agent returns recent statistics (2024: 35% adoption) while the document analysis agent extracts data from internal reports (2021: 18% adoption). the synthesis agent incorrectly flags these as contradictory sources rather than recognizing the data shows growth over time.
+
+what change would best enable the synthesis agent to correctly interpret such temporal differences? bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân (multi-agent) sử dụng claude agent sdk. một coordinator agent ủy quyền cho các subagent chuyên biệt: một tìm kiếm web, một phân tích tài liệu, một tổng hợp kết quả và một tạo báo cáo. hệ thống nghiên cứu các chủ đề và xuất ra các báo cáo toàn diện có trích dẫn.
+
+khi nghiên cứu chủ đề “áp dụng năng lượng tái tạo” (renewable energy adoption), web search agent trả về số liệu mới (năm 2024: mức áp dụng 35%) trong khi document analysis agent trích xuất dữ liệu từ báo cáo nội bộ (năm 2021: mức áp dụng 18%). synthesis agent lại gắn cờ sai hai nguồn này là mâu thuẫn nhau thay vì nhận ra dữ liệu thể hiện sự tăng trưởng theo thời gian.
+
+thay đổi nào sẽ giúp synthesis agent diễn giải chính xác các khác biệt theo thời gian như vậy tốt nhất?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 82</span>
+                <span class="q-sub">Hiển thị 2/20 trên trang</span>
+                <span class="q-topic">Multi-Agent Research · Temporal Metadata &amp; Trend Interpretation</span>
+            </div>
+            <span class="status-pill" id="status-q82">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.<br><br>When researching “renewable energy adoption,” the web search agent returns recent statistics (2024: 35% adoption) while the document analysis agent extracts data from internal reports (2021: 18% adoption). The synthesis agent incorrectly flags these as contradictory sources rather than recognizing the data shows growth over time.<br><br>What change would best enable the synthesis agent to correctly interpret such temporal differences?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="82" data-opt="A" data-correct="false">
+            <input type="radio" name="q_82" value="A" onchange="selectOption(82, 'A', 'C')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Instruct the synthesis agent to always treat the most recent data as authoritative and place older findings in a separate historical appendix.</span>
+        </label>
+        
+        <label class="option-item" data-q="82" data-opt="B" data-correct="false">
+            <input type="radio" name="q_82" value="B" onchange="selectOption(82, 'B', 'C')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add a conflict resolution agent that automatically discards older data when newer data exists for the same metric.</span>
+        </label>
+        
+        <label class="option-item" data-q="82" data-opt="C" data-correct="true">
+            <input type="radio" name="q_82" value="C" onchange="selectOption(82, 'C', 'C')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Require subagents to include publication or data collection dates in their structured outputs.</span>
+        </label>
+        
+        <label class="option-item" data-q="82" data-opt="D" data-correct="false">
+            <input type="radio" name="q_82" value="D" onchange="selectOption(82, 'D', 'C')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Configure the web search agent to only return results from the past 6 months.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(82)" id="btn-q82">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q82"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q82" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: C</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân (multi-agent) sử dụng Claude Agent SDK. Một coordinator agent ủy quyền cho các subagent chuyên biệt: một tìm kiếm web, một phân tích tài liệu, một tổng hợp kết quả và một tạo báo cáo. Hệ thống nghiên cứu các chủ đề và xuất ra các báo cáo toàn diện có trích dẫn.<br><br>Khi nghiên cứu chủ đề “áp dụng năng lượng tái tạo” (renewable energy adoption), web search agent trả về số liệu mới (năm 2024: mức áp dụng 35%) trong khi document analysis agent trích xuất dữ liệu từ báo cáo nội bộ (năm 2021: mức áp dụng 18%). Synthesis agent lại gắn cờ sai hai nguồn này là mâu thuẫn nhau thay vì nhận ra dữ liệu thể hiện sự tăng trưởng theo thời gian.<br><br>Thay đổi nào sẽ giúp synthesis agent diễn giải chính xác các khác biệt theo thời gian như vậy tốt nhất?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Chỉ dẫn synthesis agent luôn coi dữ liệu mới nhất là chuẩn xác nhất và đẩy các phát hiện cũ hơn vào một phụ lục lịch sử riêng.</li><li><strong>B.</strong> Thêm một conflict resolution agent tự động loại bỏ dữ liệu cũ hơn khi có dữ liệu mới hơn cho cùng một chỉ số.</li><li class="vi-opt-correct"><strong>C.</strong> Yêu cầu các subagent đính kèm ngày xuất bản hoặc ngày thu thập dữ liệu trong đầu ra có cấu trúc của chúng. <span class="tag-correct">Đáp án đúng</span></li><li><strong>D.</strong> Cấu hình web search agent chỉ trả về các kết quả trong vòng 6 tháng gần đây.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án C đúng?</h4>
+                <p>Để synthesis agent nhận biết hai con số 18% và 35% là hai mốc của một chuỗi tăng trưởng theo thời gian chứ không phải mâu thuẫn, nó cần có siêu dữ liệu thời gian tường minh đi kèm từng dữ kiện. Yêu cầu các subagent luôn trả về ngày xuất bản hoặc ngày thu thập dữ liệu trong structured output cung cấp ngữ cảnh mốc thời gian trực tiếp giúp tổng hợp xu hướng chính xác.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Đẩy số liệu cũ sang phụ lục tách biệt làm mất bức tranh phân tích xu hướng tăng trưởng theo thời gian ngay trong phần tổng hợp chính.</li><li>B sai: Loại bỏ tự động dữ liệu cũ khiến báo cáo mất toàn bộ thông tin lịch sử và diễn biến biến động qua các năm.</li><li>D sai: Giới hạn web search trong 6 tháng không gắn mốc thời gian cho tài liệu nội bộ cũ mà document analysis agent trích xuất, nên synthesis agent vẫn thiếu thông tin so sánh thời điểm.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q83" data-search="multi-agent research · dynamic query complexity routing you are building a multi-agent research system using the claude agent sdk. a coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. the system researches topics and produces comprehensive, cited reports. in production, you observe that simple fact-checking queries (e.g., “what year was the paris climate agreement signed?”) traverse all four subagents sequentially, consuming 40+ seconds and significant tokens per query. complex comparative research benefits from the full pipeline. your query distribution is diverse and evolving as users discover new applications.
+
+what’s the most effective approach to optimize for varying query complexity? bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân sử dụng claude agent sdk (gồm coordinator và 4 subagent: tìm kiếm web, phân tích tài liệu, tổng hợp kết quả, tạo báo cáo). trong môi trường production, bạn nhận thấy các truy vấn kiểm chứng sự thật đơn giản (ví dụ: “hiệp định khí hậu paris được ký vào năm nào?”) vẫn đi tuần tự qua cả bốn subagent, tiêu tốn hơn 40 giây và lượng lớn token mỗi truy vấn. các nghiên cứu so sánh phức tạp thì cần toàn bộ pipeline. phân phối truy vấn của bạn rất đa dạng và liên tục biến đổi khi người dùng khám phá thêm các cách ứng dụng mới.
+
+cách tiếp cận hiệu quả nhất để tối ưu cho mức độ phức tạp truy vấn đa dạng là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 83</span>
+                <span class="q-sub">Hiển thị 3/20 trên trang</span>
+                <span class="q-topic">Multi-Agent Research · Dynamic Query Complexity Routing</span>
+            </div>
+            <span class="status-pill" id="status-q83">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. In production, you observe that simple fact-checking queries (e.g., “What year was the Paris Climate Agreement signed?”) traverse all four subagents sequentially, consuming 40+ seconds and significant tokens per query. Complex comparative research benefits from the full pipeline. Your query distribution is diverse and evolving as users discover new applications.<br><br>What’s the most effective approach to optimize for varying query complexity?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="83" data-opt="A" data-correct="false">
+            <input type="radio" name="q_83" value="A" onchange="selectOption(83, 'A', 'D')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Create a fast-path for factual questions that bypasses subagents entirely, routing all other queries through the complete pipeline to ensure research thoroughness.</span>
+        </label>
+        
+        <label class="option-item" data-q="83" data-opt="B" data-correct="false">
+            <input type="radio" name="q_83" value="B" onchange="selectOption(83, 'B', 'D')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Implement pattern-based routing that categorizes queries by structure (single-fact vs. comparative vs. analytical) and maps each category to a predefined subagent combination.</span>
+        </label>
+        
+        <label class="option-item" data-q="83" data-opt="C" data-correct="false">
+            <input type="radio" name="q_83" value="C" onchange="selectOption(83, 'C', 'D')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Train a query complexity classifier on labeled historical data to predict optimal subagent combinations, retraining periodically as query patterns evolve.</span>
+        </label>
+        
+        <label class="option-item" data-q="83" data-opt="D" data-correct="true">
+            <input type="radio" name="q_83" value="D" onchange="selectOption(83, 'D', 'D')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Have the coordinator analyze each query and dynamically decide which subagents to invoke based on its assessment of query requirements.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(83)" id="btn-q83">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q83"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q83" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: D</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân sử dụng Claude Agent SDK (gồm coordinator và 4 subagent: tìm kiếm web, phân tích tài liệu, tổng hợp kết quả, tạo báo cáo). Trong môi trường production, bạn nhận thấy các truy vấn kiểm chứng sự thật đơn giản (ví dụ: “Hiệp định Khí hậu Paris được ký vào năm nào?”) vẫn đi tuần tự qua cả bốn subagent, tiêu tốn hơn 40 giây và lượng lớn token mỗi truy vấn. Các nghiên cứu so sánh phức tạp thì cần toàn bộ pipeline. Phân phối truy vấn của bạn rất đa dạng và liên tục biến đổi khi người dùng khám phá thêm các cách ứng dụng mới.<br><br>Cách tiếp cận hiệu quả nhất để tối ưu cho mức độ phức tạp truy vấn đa dạng là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Tạo một luồng nhanh (fast-path) cho câu hỏi sự thật để bỏ qua hoàn toàn các subagent, và định tuyến mọi truy vấn khác qua toàn bộ pipeline để đảm bảo độ kỹ lưỡng.</li><li><strong>B.</strong> Triển khai định tuyến dựa trên mẫu (pattern-based routing) phân loại truy vấn theo cấu trúc (single-fact, comparative, analytical) và ánh xạ mỗi loại tới một tổ hợp subagent cố định.</li><li><strong>C.</strong> Huấn luyện một bộ phân loại độ phức tạp truy vấn trên dữ liệu lịch sử đã gán nhãn để dự đoán tổ hợp subagent tối ưu, và huấn luyện lại định kỳ khi mẫu truy vấn thay đổi.</li><li class="vi-opt-correct"><strong>D.</strong> Để coordinator phân tích từng truy vấn và quyết định linh hoạt (dynamically) nên gọi những subagent nào dựa trên đánh giá yêu cầu của truy vấn đó. <span class="tag-correct">Đáp án đúng</span></li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án D đúng?</h4>
+                <p>Vì phân phối truy vấn đa dạng và liên tục tiến hóa, coordinator agent dùng khả năng suy luận của LLM để đánh giá yêu cầu thực tế của từng truy vấn và điều phối động đúng tập subagent cần thiết (ví dụ chỉ gọi web search cho câu hỏi đơn giản, hoặc huy động đủ 4 subagent cho nghiên cứu chuyên sâu) mà không bị cứng nhắc hay phụ thuộc dữ liệu huấn luyện lỗi thời.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Chia nhị phân cứng nhắc (bỏ qua hoàn toàn subagent vs chạy cả 4 subagent) không xử lý tốt các truy vấn mức trung bình cần 1–2 subagent, đồng thời bỏ qua web search có thể làm câu hỏi sự thật thiếu nguồn kiểm chứng.</li><li>B sai: Quy tắc pattern-based cứng nhắc theo cấu trúc câu dễ gãy và khó bảo trì khi tập truy vấn liên tục biến đổi.</li><li>C sai: Huấn luyện và retrain mô hình phân loại riêng làm tăng chi phí hạ tầng/MLOps và luôn bị trễ nhịp trước các dạng truy vấn mới phát sinh.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q84" data-search="multi-agent research · coordinator-managed parallel subagents you are building a multi-agent research system using the claude agent sdk. a coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. the system researches topics and produces comprehensive, cited reports.
+
+when analyzing complex legal cases that cite multiple precedents, the document analysis subagent processes each sequentially. a landmark case citing 12 precedents takes over 3 minutes to analyze completely.
+
+what’s the most effective way to reduce this latency while preserving the coordinator’s ability to monitor and debug the system? bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân sử dụng claude agent sdk (coordinator điều phối các subagent chuyên biệt). khi phân tích các vụ án pháp lý phức tạp trích dẫn nhiều án lệ, document analysis subagent xử lý tuần tự từng án lệ một. một vụ án lớn trích dẫn 12 án lệ mất hơn 3 phút để phân tích xong.
+
+cách hiệu quả nhất để giảm độ trễ này mà vẫn bảo toàn khả năng giám sát và gỡ lỗi (monitor and debug) hệ thống của coordinator là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 84</span>
+                <span class="q-sub">Hiển thị 4/20 trên trang</span>
+                <span class="q-topic">Multi-Agent Research · Coordinator-Managed Parallel Subagents</span>
+            </div>
+            <span class="status-pill" id="status-q84">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.<br><br>When analyzing complex legal cases that cite multiple precedents, the document analysis subagent processes each sequentially. A landmark case citing 12 precedents takes over 3 minutes to analyze completely.<br><br>What’s the most effective way to reduce this latency while preserving the coordinator’s ability to monitor and debug the system?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="84" data-opt="A" data-correct="false">
+            <input type="radio" name="q_84" value="A" onchange="selectOption(84, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Create a recursive agent hierarchy where analysis agents subdivide work among child agents until reaching single-precedent granularity</span>
+        </label>
+        
+        <label class="option-item" data-q="84" data-opt="B" data-correct="true">
+            <input type="radio" name="q_84" value="B" onchange="selectOption(84, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Have the coordinator spawn parallel document analysis subagents, each handling a subset of precedents, then aggregate results before synthesis</span>
+        </label>
+        
+        <label class="option-item" data-q="84" data-opt="C" data-correct="false">
+            <input type="radio" name="q_84" value="C" onchange="selectOption(84, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Enable the document analysis subagent to spawn its own specialized subagents dynamically when it encounters cases with many citations</span>
+        </label>
+        
+        <label class="option-item" data-q="84" data-opt="D" data-correct="false">
+            <input type="radio" name="q_84" value="D" onchange="selectOption(84, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Implement a message queue where precedent analysis tasks are processed asynchronously by a pool of worker agents</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(84)" id="btn-q84">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q84"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q84" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân sử dụng Claude Agent SDK (coordinator điều phối các subagent chuyên biệt). Khi phân tích các vụ án pháp lý phức tạp trích dẫn nhiều án lệ, document analysis subagent xử lý tuần tự từng án lệ một. Một vụ án lớn trích dẫn 12 án lệ mất hơn 3 phút để phân tích xong.<br><br>Cách hiệu quả nhất để giảm độ trễ này mà vẫn bảo toàn khả năng giám sát và gỡ lỗi (monitor and debug) hệ thống của coordinator là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Tạo hệ thống phân cấp agent đệ quy, trong đó các agent phân tích tự chia nhỏ công việc cho các agent con cho đến khi đạt mức từng án lệ đơn lẻ.</li><li class="vi-opt-correct"><strong>B.</strong> Để coordinator khởi tạo đồng thời nhiều document analysis subagent chạy song song, mỗi subagent xử lý một nhóm án lệ con, sau đó tổng hợp kết quả trước bước synthesis. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Cho phép document analysis subagent tự động sinh ra các subagent chuyên biệt của riêng nó khi gặp các vụ án có nhiều trích dẫn.</li><li><strong>D.</strong> Triển khai một hàng đợi thông điệp (message queue) nơi các tác vụ phân tích án lệ được xử lý bất đồng bộ bởi một nhóm worker agent.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Giữ quyền khởi tạo và điều phối các document analysis subagent chạy song song tại tầng coordinator (hub-and-spoke) vừa giảm mạnh độ trễ từ xử lý tuần tự sang song song, vừa giữ cho coordinator nắm trọn trạng thái, tiến độ, lỗi và kết quả từng nhánh để giám sát và debug tập trung.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Phân cấp đệ quy nhiều tầng làm tăng độ phức tạp điều phối, khó theo dõi luồng thực thi và làm mờ khả năng giám sát trực tiếp từ coordinator.</li><li>C sai: Để subagent tự sinh thêm subagent con tạo cấu trúc lồng nhau ẩn khỏi tầm quan sát trực tiếp của coordinator, gây khó khăn cho việc giám sát và gỡ lỗi.</li><li>D sai: Tách sang kiến trúc message queue với worker pool bất đồng bộ bên ngoài làm rời rạc vòng đời điều phối của SDK và phức tạp hóa việc truy vết tập trung của coordinator.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q85" data-search="multi-agent research · synthesis output formatting you are building a multi-agent research system using the claude agent sdk. a coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. the system researches topics and produces comprehensive, cited reports. a user is expanding the research system beyond its single web search agent by adding specialized data sources. they add a financial api agent that returns structured json with revenue, margins, and growth rates; a news monitoring agent that returns prose summaries of recent developments; and a patent analysis agent that returns structured lists of technology areas. the synthesis agent combines these into executive briefings. currently, it converts everything to bullet points, causing financial comparisons to lose tabular clarity and news summaries to lose narrative flow.
+
+what change would most improve briefing quality? bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân (multi-agent) sử dụng claude agent sdk. một coordinator agent ủy quyền cho các subagent chuyên biệt: một tìm kiếm web, một phân tích tài liệu, một tổng hợp kết quả và một tạo báo cáo. một người dùng mở rộng hệ thống bằng cách thêm các nguồn dữ liệu chuyên biệt: financial api agent trả về json có cấu trúc (doanh thu, biên lợi nhuận, tốc độ tăng trưởng); news monitoring agent trả về bản tóm tắt văn xuôi; và patent analysis agent trả về danh sách có cấu trúc các lĩnh vực công nghệ. synthesis agent ghép các nguồn này thành bản tin tóm tắt điều hành (executive briefings). hiện tại, nó chuyển mọi thứ thành gạch đầu dòng (bullet points), khiến các so sánh tài chính mất sự rõ ràng dạng bảng và tóm tắt tin tức mất mạch diễn đạt tự nhiên.
+
+thay đổi nào sẽ cải thiện chất lượng bản tin nhiều nhất?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 85</span>
+                <span class="q-sub">Hiển thị 5/20 trên trang</span>
+                <span class="q-topic">Multi-Agent Research · Synthesis Output Formatting</span>
+            </div>
+            <span class="status-pill" id="status-q85">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. A user is expanding the research system beyond its single web search agent by adding specialized data sources. They add a financial API agent that returns structured JSON with revenue, margins, and growth rates; a news monitoring agent that returns prose summaries of recent developments; and a patent analysis agent that returns structured lists of technology areas. The synthesis agent combines these into executive briefings. Currently, it converts everything to bullet points, causing financial comparisons to lose tabular clarity and news summaries to lose narrative flow.<br><br>What change would most improve briefing quality?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="85" data-opt="A" data-correct="true">
+            <input type="radio" name="q_85" value="A" onchange="selectOption(85, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Update the synthesis agent to render each content type appropriately – financial data as tables, news as prose</span>
+        </label>
+        
+        <label class="option-item" data-q="85" data-opt="B" data-correct="false">
+            <input type="radio" name="q_85" value="B" onchange="selectOption(85, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Standardize all subagent outputs to prose summaries with inline citations</span>
+        </label>
+        
+        <label class="option-item" data-q="85" data-opt="C" data-correct="false">
+            <input type="radio" name="q_85" value="C" onchange="selectOption(85, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Standardize all subagent outputs to JSON with fields for claim, evidence, source, and confidence</span>
+        </label>
+        
+        <label class="option-item" data-q="85" data-opt="D" data-correct="false">
+            <input type="radio" name="q_85" value="D" onchange="selectOption(85, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Add a format conversion layer between subagents and synthesis that transforms all outputs to a common intermediate representation</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(85)" id="btn-q85">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q85"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q85" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang xây dựng một hệ thống nghiên cứu đa tác nhân (multi-agent) sử dụng Claude Agent SDK. Một coordinator agent ủy quyền cho các subagent chuyên biệt: một tìm kiếm web, một phân tích tài liệu, một tổng hợp kết quả và một tạo báo cáo. Một người dùng mở rộng hệ thống bằng cách thêm các nguồn dữ liệu chuyên biệt: financial API agent trả về JSON có cấu trúc (doanh thu, biên lợi nhuận, tốc độ tăng trưởng); news monitoring agent trả về bản tóm tắt văn xuôi; và patent analysis agent trả về danh sách có cấu trúc các lĩnh vực công nghệ. Synthesis agent ghép các nguồn này thành bản tin tóm tắt điều hành (executive briefings). Hiện tại, nó chuyển mọi thứ thành gạch đầu dòng (bullet points), khiến các so sánh tài chính mất sự rõ ràng dạng bảng và tóm tắt tin tức mất mạch diễn đạt tự nhiên.<br><br>Thay đổi nào sẽ cải thiện chất lượng bản tin nhiều nhất?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Cập nhật synthesis agent để kết xuất từng loại nội dung phù hợp – dữ liệu tài chính dưới dạng bảng, tin tức dưới dạng văn xuôi <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Chuẩn hóa toàn bộ đầu ra của subagent thành bản tóm tắt văn xuôi kèm trích dẫn nội dòng</li><li><strong>C.</strong> Chuẩn hóa toàn bộ đầu ra của subagent thành JSON với các trường claim, evidence, source và confidence</li><li><strong>D.</strong> Thêm một lớp chuyển đổi định dạng giữa các subagent và synthesis để biến đổi mọi đầu ra về một biểu diễn trung gian chung</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Vấn đề cốt lõi là synthesis agent ép toàn bộ nội dung thành bullet points, khiến số liệu tài chính mất tính trực quan dạng bảng (tabular clarity) và tin tức mất mạch kể chuyện tự nhiên (narrative flow). Cập nhật synthesis agent để trình bày dữ liệu tài chính thành bảng và tin tức thành văn xuôi giải quyết trực tiếp cả hai nhược điểm này.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Ép tất cả đầu ra subagent về văn xuôi làm mất cấu trúc dữ liệu sẵn có của financial API và patent agent, đồng thời không khắc phục việc bảng so sánh tài chính cần hiển thị dạng bảng.</li><li>C sai: Chuẩn hóa đầu ra subagent về một schema JSON chung không tự sửa hành vi synthesis agent ép mọi thứ thành bullet points và cũng làm mất sắc thái trình bày cho tin tức.</li><li>D sai: Thêm tầng chuyển đổi trung gian chung làm tăng độ phức tạp và dễ làm mất định dạng đặc thù của từng loại dữ liệu, trong khi nguyên nhân trực tiếp nằm ở cách synthesis agent render cuối cùng.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q86" data-search="claude code · iterative debugging &amp; dependent layout fixes you are using claude code to accelerate software development. your team uses it for code generation, refactoring, debugging, and documentation. you need to integrate it into your development workflow with custom slash commands, claude.md configurations, and understand when to use plan mode vs direct execution. you&#x27;ve asked claude code to build a pdf report generation feature. the initial implementation queries the database correctly, but the output has formatting issues: table columns are too narrow causing content truncation, dates display without proper formatting, and page break handling is incorrect. you&#x27;ve noticed these issues interact – changing column widths affects how dates render, and page breaks depend on content height.
+
+what&#x27;s the most effective approach for iterating toward a working solution? bạn đang dùng claude code để tăng tốc phát triển phần mềm và đã yêu cầu xây dựng tính năng xuất báo cáo pdf. bản triển khai ban đầu truy vấn database chính xác nhưng đầu ra bị lỗi định dạng: cột bảng quá hẹp gây cắt chữ, ngày tháng hiển thị sai định dạng và xử lý ngắt trang chưa đúng. bạn nhận thấy các vấn đề này tương tác lẫn nhau – đổi độ rộng cột ảnh hưởng đến cách hiển thị ngày, còn ngắt trang phụ thuộc vào chiều cao nội dung.
+
+cách tiếp cận hiệu quả nhất để lặp và hoàn thiện giải pháp là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 86</span>
+                <span class="q-sub">Hiển thị 6/20 trên trang</span>
+                <span class="q-topic">Claude Code · Iterative Debugging &amp; Dependent Layout Fixes</span>
+            </div>
+            <span class="status-pill" id="status-q86">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. You&#x27;ve asked Claude Code to build a PDF report generation feature. The initial implementation queries the database correctly, but the output has formatting issues: table columns are too narrow causing content truncation, dates display without proper formatting, and page break handling is incorrect. You&#x27;ve noticed these issues interact – changing column widths affects how dates render, and page breaks depend on content height.<br><br>What&#x27;s the most effective approach for iterating toward a working solution?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="86" data-opt="A" data-correct="false">
+            <input type="radio" name="q_86" value="A" onchange="selectOption(86, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Show Claude an example of a correctly formatted report and ask it to match that output, rather than listing the specific technical issues.</span>
+        </label>
+        
+        <label class="option-item" data-q="86" data-opt="B" data-correct="true">
+            <input type="radio" name="q_86" value="B" onchange="selectOption(86, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Address the column width issue first with specific measurements, verify it works, then fix date formatting within the corrected columns, then adjust page breaks – testing after each change.</span>
+        </label>
+        
+        <label class="option-item" data-q="86" data-opt="C" data-correct="false">
+            <input type="radio" name="q_86" value="C" onchange="selectOption(86, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Provide all three issues in a single detailed message with exact specifications for each, allowing Claude to address them together in one update.</span>
+        </label>
+        
+        <label class="option-item" data-q="86" data-opt="D" data-correct="false">
+            <input type="radio" name="q_86" value="D" onchange="selectOption(86, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Start fresh with a detailed prompt specifying all formatting requirements upfront.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(86)" id="btn-q86">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q86"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q86" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang dùng Claude Code để tăng tốc phát triển phần mềm và đã yêu cầu xây dựng tính năng xuất báo cáo PDF. Bản triển khai ban đầu truy vấn database chính xác nhưng đầu ra bị lỗi định dạng: cột bảng quá hẹp gây cắt chữ, ngày tháng hiển thị sai định dạng và xử lý ngắt trang chưa đúng. Bạn nhận thấy các vấn đề này tương tác lẫn nhau – đổi độ rộng cột ảnh hưởng đến cách hiển thị ngày, còn ngắt trang phụ thuộc vào chiều cao nội dung.<br><br>Cách tiếp cận hiệu quả nhất để lặp và hoàn thiện giải pháp là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Cho Claude xem một ví dụ báo cáo định dạng chuẩn và yêu cầu làm giống mẫu đó thay vì liệt kê các lỗi kỹ thuật cụ thể.</li><li class="vi-opt-correct"><strong>B.</strong> Xử lý vấn đề độ rộng cột trước với thông số cụ thể, kiểm chứng hoạt động ổn, sau đó sửa định dạng ngày trong các cột đã chuẩn, rồi mới chỉnh ngắt trang – kiểm thử sau mỗi thay đổi. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Gửi cả ba vấn đề trong một tin nhắn chi tiết duy nhất kèm đặc tả chính xác cho từng phần để Claude xử lý cùng lúc trong một lần cập nhật.</li><li><strong>D.</strong> Bắt đầu lại từ đầu với một prompt chi tiết nêu rõ toàn bộ yêu cầu định dạng ngay từ ban đầu.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Vì các lỗi định dạng phụ thuộc nhau theo chuỗi (độ rộng cột → hiển thị ngày tháng → chiều cao nội dung → ngắt trang), việc xử lý tuần tự từ tầng gốc đến tầng phụ thuộc kèm kiểm thử xác nhận sau mỗi bước giúp tránh thay đổi chồng chéo làm lệch kết quả của nhau và dễ cô lập nguyên nhân nếu có lỗi.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Chỉ đưa mẫu tham chiếu mà không chỉ rõ các ràng buộc kỹ thuật tương tác dễ khiến bố cục và phân trang thiếu chính xác.</li><li>C sai: Gom cả ba thay đổi phụ thuộc nhau vào một lần cập nhật duy nhất khiến các chỉnh sửa tác động chéo lên nhau, khó kiểm chứng từng phần.</li><li>D sai: Làm lại từ đầu bỏ phí phần truy vấn database đã chạy đúng và vẫn không kiểm soát từng bước sự tương tác giữa cột, ngày tháng và ngắt trang.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q87" data-search="claude code · plan mode vs direct execution (architecture trade-offs) you are using claude code to accelerate software development. your team uses it for code generation, refactoring, debugging, and documentation. you need to integrate it into your development workflow with custom slash commands, claude.md configurations, and understand when to use plan mode vs direct execution. you&#x27;re tasked with adding real-time updates to the application. this could be implemented using websockets, server-sent events, or polling, each with different complexity, browser support, and infrastructure requirements.
+
+what&#x27;s the most effective way to begin this task? bạn được giao nhiệm vụ bổ sung tính năng cập nhật thời gian thực (real-time updates) cho ứng dụng. tính năng này có thể triển khai bằng websockets, server-sent events hoặc polling, mỗi cách có độ phức tạp, mức hỗ trợ trình duyệt và yêu cầu hạ tầng khác nhau.
+
+cách hiệu quả nhất để bắt đầu nhiệm vụ này là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 87</span>
+                <span class="q-sub">Hiển thị 7/20 trên trang</span>
+                <span class="q-topic">Claude Code · Plan Mode vs Direct Execution (Architecture Trade-offs)</span>
+            </div>
+            <span class="status-pill" id="status-q87">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. You&#x27;re tasked with adding real-time updates to the application. This could be implemented using WebSockets, Server-Sent Events, or polling, each with different complexity, browser support, and infrastructure requirements.<br><br>What&#x27;s the most effective way to begin this task?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="87" data-opt="A" data-correct="false">
+            <input type="radio" name="q_87" value="A" onchange="selectOption(87, 'A', 'C')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Use direct execution with a prompt asking Claude to analyze all approaches and implement the one it determines is best.</span>
+        </label>
+        
+        <label class="option-item" data-q="87" data-opt="B" data-correct="false">
+            <input type="radio" name="q_87" value="B" onchange="selectOption(87, 'B', 'C')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Use direct execution to implement polling first, then evaluate whether to upgrade to WebSockets later.</span>
+        </label>
+        
+        <label class="option-item" data-q="87" data-opt="C" data-correct="true">
+            <input type="radio" name="q_87" value="C" onchange="selectOption(87, 'C', 'C')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Enter plan mode to explore the architecture, evaluate trade-offs, and present options for team approval before implementing.</span>
+        </label>
+        
+        <label class="option-item" data-q="87" data-opt="D" data-correct="false">
+            <input type="radio" name="q_87" value="D" onchange="selectOption(87, 'D', 'C')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Start direct execution with WebSockets, then refactor if infrastructure issues arise.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(87)" id="btn-q87">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q87"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q87" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: C</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn được giao nhiệm vụ bổ sung tính năng cập nhật thời gian thực (real-time updates) cho ứng dụng. Tính năng này có thể triển khai bằng WebSockets, Server-Sent Events hoặc polling, mỗi cách có độ phức tạp, mức hỗ trợ trình duyệt và yêu cầu hạ tầng khác nhau.<br><br>Cách hiệu quả nhất để bắt đầu nhiệm vụ này là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Dùng thực thi trực tiếp (direct execution) với prompt yêu cầu Claude phân tích mọi phương án và tự triển khai phương án nó cho là tốt nhất.</li><li><strong>B.</strong> Dùng thực thi trực tiếp để triển khai polling trước, sau đó đánh giá xem có nâng cấp lên WebSockets hay không.</li><li class="vi-opt-correct"><strong>C.</strong> Vào plan mode để khảo sát kiến trúc, đánh giá các đánh đổi (trade-offs) và trình bày các lựa chọn cho nhóm phê duyệt trước khi triển khai. <span class="tag-correct">Đáp án đúng</span></li><li><strong>D.</strong> Bắt đầu thực thi trực tiếp với WebSockets, sau đó tái cấu trúc (refactor) nếu phát sinh vấn đề hạ tầng.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án C đúng?</h4>
+                <p>Khi đứng trước quyết định kiến trúc có nhiều phương án với trade-offs khác nhau về độ phức tạp, trình duyệt và hạ tầng, plan mode giúp khảo sát codebase hiện có, phân tích ưu/nhược điểm từng phương án và thống nhất với cả nhóm trước khi viết mã triển khai.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Thực thi trực tiếp để vừa phân tích vừa tự ý chọn kiến trúc và code ngay bỏ qua bước thống nhất hạ tầng/thiết kế với nhóm.</li><li>B sai: Triển khai polling ngay trước khi đánh giá kiến trúc dễ gây lãng phí công sức nếu giải pháp đó không đáp ứng yêu cầu real-time hoặc hạ tầng.</li><li>D sai: Chọn ngay WebSockets mà chưa rà soát hạ tầng tiềm ẩn rủi ro phải refactor tốn kém về sau.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q88" data-search="claude code · plan mode for multi-module library migration you are using claude code to accelerate software development. your team uses it for code generation, refactoring, debugging, and documentation. you need to integrate it into your development workflow with custom slash commands, claude.md configurations, and understand when to use plan mode vs direct execution. a security audit requires updating your authentication library from v2 to v3. the migration guide documents breaking changes: `authenticate()` now returns a promise instead of accepting a callback, the `user` type has restructured fields, and three deprecated methods were removed. grep shows the library is imported in 45 files across several modules.
+
+what&#x27;s the most effective approach? một cuộc kiểm toán bảo mật yêu cầu nâng cấp thư viện xác thực từ v2 lên v3. tài liệu hướng dẫn di chuyển (migration guide) nêu rõ các breaking changes: `authenticate()` trả về promise thay vì nhận callback, kiểu `user` thay đổi cấu trúc trường, và ba phương thức cũ bị xóa. grep cho thấy thư viện được import trong 45 file thuộc nhiều module khác nhau.
+
+cách tiếp cận hiệu quả nhất là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 88</span>
+                <span class="q-sub">Hiển thị 8/20 trên trang</span>
+                <span class="q-topic">Claude Code · Plan Mode for Multi-Module Library Migration</span>
+            </div>
+            <span class="status-pill" id="status-q88">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. A security audit requires updating your authentication library from v2 to v3. The migration guide documents breaking changes: `authenticate()` now returns a Promise instead of accepting a callback, the `User` type has restructured fields, and three deprecated methods were removed. Grep shows the library is imported in 45 files across several modules.<br><br>What&#x27;s the most effective approach?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="88" data-opt="A" data-correct="false">
+            <input type="radio" name="q_88" value="A" onchange="selectOption(88, 'A', 'D')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Update the dependency version, run the test suite, and use Claude Code to fix each failure as it appears.</span>
+        </label>
+        
+        <label class="option-item" data-q="88" data-opt="B" data-correct="false">
+            <input type="radio" name="q_88" value="B" onchange="selectOption(88, 'B', 'D')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Paste the migration guide&#x27;s breaking changes into your prompt and use direct execution to update all usages across the 45 files.</span>
+        </label>
+        
+        <label class="option-item" data-q="88" data-opt="C" data-correct="false">
+            <input type="radio" name="q_88" value="C" onchange="selectOption(88, 'C', 'D')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Create a custom slash command encapsulating the migration transformations, then execute it against each file without prior codebase exploration.</span>
+        </label>
+        
+        <label class="option-item" data-q="88" data-opt="D" data-correct="true">
+            <input type="radio" name="q_88" value="D" onchange="selectOption(88, 'D', 'D')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Enter plan mode to explore library usage across modules, map affected code paths, then create a migration strategy before implementing.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(88)" id="btn-q88">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q88"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q88" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: D</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Một cuộc kiểm toán bảo mật yêu cầu nâng cấp thư viện xác thực từ v2 lên v3. Tài liệu hướng dẫn di chuyển (migration guide) nêu rõ các breaking changes: `authenticate()` trả về Promise thay vì nhận callback, kiểu `User` thay đổi cấu trúc trường, và ba phương thức cũ bị xóa. Grep cho thấy thư viện được import trong 45 file thuộc nhiều module khác nhau.<br><br>Cách tiếp cận hiệu quả nhất là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Cập nhật phiên bản thư viện, chạy bộ test và dùng Claude Code sửa từng lỗi khi nó xuất hiện.</li><li><strong>B.</strong> Dán các breaking changes từ migration guide vào prompt và dùng thực thi trực tiếp để cập nhật toàn bộ chỗ dùng trên 45 file.</li><li><strong>C.</strong> Tạo một custom slash command đóng gói các phép biến đổi migration, rồi chạy nó trên từng file mà không khảo sát codebase trước.</li><li class="vi-opt-correct"><strong>D.</strong> Vào plan mode để khảo sát cách sử dụng thư viện xuyên suốt các module, lập bản đồ các luồng mã bị ảnh hưởng, rồi xây dựng chiến lược di chuyển trước khi triển khai. <span class="tag-correct">Đáp án đúng</span></li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án D đúng?</h4>
+                <p>Nâng cấp thư viện có nhiều breaking changes trải rộng trên 45 file thuộc nhiều module đòi hỏi phải nắm rõ cách từng module đang gọi hàm, xử lý bất đồng bộ và sử dụng kiểu `User`. Vào plan mode giúp lập bản đồ ảnh hưởng và thiết kế lộ trình nâng cấp có thứ tự trước khi sửa code hàng loạt.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Sửa bị động theo từng lỗi test dễ bỏ sót các luồng mã chưa có test bao phủ và thiếu tính nhất quán giữa các module.</li><li>B sai: Thực thi trực tiếp ngay trên 45 file mà chưa khảo sát phụ thuộc dễ gây sửa thiếu hoặc làm lệch luồng async/kiểu dữ liệu ở các chỗ gọi phức tạp.</li><li>C sai: Chạy custom slash command máy móc lên từng file mà không khảo sát codebase trước dễ bỏ qua các trường hợp đặc thù và quan hệ phụ thuộc liên module.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q89" data-search="claude agent sdk · open-ended task decomposition &amp; prioritization you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers. an engineer asks your agent to add comprehensive tests to a legacy codebase with 200 files and minimal existing test coverage. the engineer hasn&#x27;t specified which modules to prioritize.
+
+how should the agent decompose this open-ended task? một kỹ sư yêu cầu agent bổ sung bộ test toàn diện cho một codebase cũ gồm 200 file với độ phủ test hiện tại rất thấp, nhưng không chỉ định cần ưu tiên module nào.
+
+agent nên chia nhỏ tác vụ mở (open-ended task) này như thế nào?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 89</span>
+                <span class="q-sub">Hiển thị 9/20 trên trang</span>
+                <span class="q-topic">Claude Agent SDK · Open-Ended Task Decomposition &amp; Prioritization</span>
+            </div>
+            <span class="status-pill" id="status-q89">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. An engineer asks your agent to add comprehensive tests to a legacy codebase with 200 files and minimal existing test coverage. The engineer hasn&#x27;t specified which modules to prioritize.<br><br>How should the agent decompose this open-ended task?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="89" data-opt="A" data-correct="false">
+            <input type="radio" name="q_89" value="A" onchange="selectOption(89, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Start writing tests for the first module alphabetically, using test failures and imports to discover related files organically.</span>
+        </label>
+        
+        <label class="option-item" data-q="89" data-opt="B" data-correct="true">
+            <input type="radio" name="q_89" value="B" onchange="selectOption(89, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Use Glob and Grep to map codebase structure, identify heavily-coupled modules, create a prioritized plan for high-impact areas, and revise as dependencies are discovered.</span>
+        </label>
+        
+        <label class="option-item" data-q="89" data-opt="C" data-correct="false">
+            <input type="radio" name="q_89" value="C" onchange="selectOption(89, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Systematically read all 200 files to create a complete function inventory before writing any tests, ensuring the testing plan accounts for every function before beginning.</span>
+        </label>
+        
+        <label class="option-item" data-q="89" data-opt="D" data-correct="false">
+            <input type="radio" name="q_89" value="D" onchange="selectOption(89, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Create a fixed testing schedule upfront based on directory structure, allocating equal effort to each top-level directory regardless of code complexity or business importance.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(89)" id="btn-q89">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q89"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q89" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Một kỹ sư yêu cầu agent bổ sung bộ test toàn diện cho một codebase cũ gồm 200 file với độ phủ test hiện tại rất thấp, nhưng không chỉ định cần ưu tiên module nào.<br><br>Agent nên chia nhỏ tác vụ mở (open-ended task) này như thế nào?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Bắt đầu viết test cho module đầu tiên theo thứ tự bảng chữ cái, dùng lỗi test và câu lệnh import để khám phá dần các file liên quan.</li><li class="vi-opt-correct"><strong>B.</strong> Dùng Glob và Grep để lập bản đồ cấu trúc codebase, xác định các module liên kết chặt chẽ, tạo kế hoạch ưu tiên cho các vùng có tác động cao và điều chỉnh kế hoạch khi phát hiện thêm các phụ thuộc mới. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Đọc tuần tự toàn bộ 200 file để lập danh mục đầy đủ mọi hàm trước khi viết bất kỳ test nào nhằm đảm bảo kế hoạch bao phủ mọi hàm.</li><li><strong>D.</strong> Lập lịch viết test cố định ngay từ đầu dựa trên cấu trúc thư mục, phân bổ công sức bằng nhau cho mỗi thư mục cấp cao nhất bất kể độ phức tạp mã hay tầm quan trọng nghiệp vụ.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Dùng Glob và Grep giúp nhanh chóng nắm bức tranh cấu trúc và điểm nút phụ thuộc của 200 file mà không làm tràn cửa sổ ngữ cảnh, từ đó ưu tiên viết test cho khu vực tác động lớn/liên kết chặt trước và cập nhật kế hoạch linh hoạt khi phát hiện dependency mới.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Đi theo thứ tự bảng chữ cái và dò file ngẫu nhiên dễ sa đà vào module ít quan trọng, thiếu tầm nhìn tổng thể.</li><li>C sai: Đọc hết 200 file trước khi viết bất kỳ bài test nào gây tốn kém cửa sổ ngữ cảnh và chậm mang lại giá trị.</li><li>D sai: Chia đều nỗ lực theo thư mục cấp cao bỏ qua mức độ rủi ro, độ phức tạp và vai trò nghiệp vụ thực tế của từng module.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q90" data-search="mcp · multi-server tool discovery &amp; simultaneous availability you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers. you&#x27;ve configured your claude agent with three mcp servers: one for git operations, one for jira ticket management, and one for documentation search.
+
+when a user asks the agent to &quot;create a branch for jira-123 and add documentation links to the ticket,&quot; how does the agent access tools across these servers? bạn đã cấu hình claude agent với ba mcp server: một cho thao tác git, một cho quản lý ticket jira và một cho tìm kiếm tài liệu. khi người dùng yêu cầu &quot;tạo một nhánh cho jira-123 và thêm các liên kết tài liệu vào ticket&quot;, agent truy cập công cụ xuyên suốt các server này như thế nào?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 90</span>
+                <span class="q-sub">Hiển thị 10/20 trên trang</span>
+                <span class="q-topic">MCP · Multi-Server Tool Discovery &amp; Simultaneous Availability</span>
+            </div>
+            <span class="status-pill" id="status-q90">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. You&#x27;ve configured your Claude agent with three MCP servers: one for git operations, one for Jira ticket management, and one for documentation search.<br><br>When a user asks the agent to &quot;create a branch for JIRA-123 and add documentation links to the ticket,&quot; how does the agent access tools across these servers?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="90" data-opt="A" data-correct="true">
+            <input type="radio" name="q_90" value="A" onchange="selectOption(90, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Tools from all configured MCP servers are discovered at connection time and available simultaneously to the agent.</span>
+        </label>
+        
+        <label class="option-item" data-q="90" data-opt="B" data-correct="false">
+            <input type="radio" name="q_90" value="B" onchange="selectOption(90, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">The agent automatically selects the most relevant server based on the request and loads only that server&#x27;s tools.</span>
+        </label>
+        
+        <label class="option-item" data-q="90" data-opt="C" data-correct="false">
+            <input type="radio" name="q_90" value="C" onchange="selectOption(90, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">The agent queries each server sequentially to determine which handles each tool, routing calls based on tool name prefixes.</span>
+        </label>
+        
+        <label class="option-item" data-q="90" data-opt="D" data-correct="false">
+            <input type="radio" name="q_90" value="D" onchange="selectOption(90, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">You must specify which MCP server to use for each turn, and the agent can only access one server&#x27;s tools at a time.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(90)" id="btn-q90">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q90"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q90" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đã cấu hình Claude agent với ba MCP server: một cho thao tác git, một cho quản lý ticket Jira và một cho tìm kiếm tài liệu. Khi người dùng yêu cầu &quot;tạo một nhánh cho JIRA-123 và thêm các liên kết tài liệu vào ticket&quot;, agent truy cập công cụ xuyên suốt các server này như thế nào?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Công cụ từ tất cả các MCP server đã cấu hình được khám phá tại thời điểm kết nối và sẵn sàng đồng thời cho agent sử dụng. <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Agent tự động chọn server liên quan nhất dựa trên yêu cầu và chỉ tải công cụ của riêng server đó.</li><li><strong>C.</strong> Agent truy vấn tuần tự từng server để xác định server nào xử lý công cụ nào, định tuyến lời gọi dựa trên tiền tố tên công cụ.</li><li><strong>D.</strong> Bạn phải chỉ định dùng MCP server nào cho mỗi lượt, và agent chỉ có thể truy cập công cụ của một server tại một thời điểm.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Tại thời điểm kết nối với các MCP server đã cấu hình, danh sách công cụ từ tất cả các server đều được khám phá và cung cấp đồng thời cho agent, cho phép agent gọi kết hợp công cụ từ git, documentation search và Jira trong cùng một quy trình xử lý.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Nếu chỉ nạp công cụ của một server duy nhất, agent không thể thực hiện tác vụ kết hợp cả git, tìm tài liệu và cập nhật Jira.</li><li>C sai: MCP không vận hành bằng cách truy vấn tuần tự từng server để dò công cụ theo tiền tố tên.</li><li>D sai: Không cần chỉ định thủ công từng server theo từng lượt và agent không bị giới hạn chỉ dùng một server tại một thời điểm.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q91" data-search="claude agent sdk · resuming interrupted subagents &amp; codebase updates you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers. an engineer&#x27;s exploration subagent spent 30 minutes analyzing a legacy payment system, reading 47 files and documenting data flows. the session was interrupted when the engineer&#x27;s connection dropped. while away, a teammate merged a pr that renamed two utility functions. the engineer wants to continue the same exploration.
+
+what&#x27;s the most effective approach? một subagent khảo sát của kỹ sư đã dành 30 phút phân tích hệ thống thanh toán cũ, đọc 47 file và ghi lại các luồng dữ liệu. phiên bị gián đoạn do mất kết nối. trong lúc đó, một đồng nghiệp đã merge pr đổi tên hai hàm tiện ích. kỹ sư muốn tiếp tục cuộc khảo sát này.
+
+cách tiếp cận hiệu quả nhất là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 91</span>
+                <span class="q-sub">Hiển thị 11/20 trên trang</span>
+                <span class="q-topic">Claude Agent SDK · Resuming Interrupted Subagents &amp; Codebase Updates</span>
+            </div>
+            <span class="status-pill" id="status-q91">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. An engineer&#x27;s exploration subagent spent 30 minutes analyzing a legacy payment system, reading 47 files and documenting data flows. The session was interrupted when the engineer&#x27;s connection dropped. While away, a teammate merged a PR that renamed two utility functions. The engineer wants to continue the same exploration.<br><br>What&#x27;s the most effective approach?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="91" data-opt="A" data-correct="false">
+            <input type="radio" name="q_91" value="A" onchange="selectOption(91, 'A', 'D')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Resume the subagent from its previous transcript without mentioning the changes – the architecture understanding remains valid.</span>
+        </label>
+        
+        <label class="option-item" data-q="91" data-opt="B" data-correct="false">
+            <input type="radio" name="q_91" value="B" onchange="selectOption(91, 'B', 'D')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Launch a fresh subagent and include the prior transcript in the initial prompt for context.</span>
+        </label>
+        
+        <label class="option-item" data-q="91" data-opt="C" data-correct="false">
+            <input type="radio" name="q_91" value="C" onchange="selectOption(91, 'C', 'D')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Launch a fresh subagent with a summary of prior findings.</span>
+        </label>
+        
+        <label class="option-item" data-q="91" data-opt="D" data-correct="true">
+            <input type="radio" name="q_91" value="D" onchange="selectOption(91, 'D', 'D')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Resume the subagent from its previous transcript and inform it about the renamed functions.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(91)" id="btn-q91">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q91"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q91" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: D</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Một subagent khảo sát của kỹ sư đã dành 30 phút phân tích hệ thống thanh toán cũ, đọc 47 file và ghi lại các luồng dữ liệu. Phiên bị gián đoạn do mất kết nối. Trong lúc đó, một đồng nghiệp đã merge PR đổi tên hai hàm tiện ích. Kỹ sư muốn tiếp tục cuộc khảo sát này.<br><br>Cách tiếp cận hiệu quả nhất là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Khôi phục (resume) subagent từ transcript trước đó mà không đề cập đến các thay đổi – hiểu biết kiến trúc vẫn còn nguyên giá trị.</li><li><strong>B.</strong> Khởi chạy một subagent mới và đưa toàn bộ transcript trước đó vào prompt ban đầu để làm ngữ cảnh.</li><li><strong>C.</strong> Khởi chạy một subagent mới kèm bản tóm tắt các phát hiện trước đó.</li><li class="vi-opt-correct"><strong>D.</strong> Khôi phục (resume) subagent từ transcript trước đó và thông báo cho nó biết về hai hàm đã được đổi tên. <span class="tag-correct">Đáp án đúng</span></li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án D đúng?</h4>
+                <p>Resume từ transcript cũ bảo toàn toàn bộ ngữ cảnh phân tích 47 file mà không phải làm lại từ đầu, đồng thời báo rõ hai hàm tiện ích đã đổi tên giúp subagent cập nhật chính xác các tham chiếu/luồng dữ liệu liên quan.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Không thông báo việc đổi tên hàm khiến subagent tiếp tục dựa vào tên hàm cũ đã lỗi thời, dễ tìm kiếm sai hoặc hiểu lệch.</li><li>B sai: Tạo subagent mới và nhồi nguyên transcript cũ vào prompt vừa kém hiệu quả vừa chưa cập nhật trực tiếp thông tin đổi tên hàm.</li><li>C sai: Tạo subagent mới chỉ với bản tóm tắt làm mất nhiều chi tiết kỹ thuật đã đọc qua 47 file.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q92" data-search="claude code cli · resuming named sessions (--resume vs --continue) you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers. an engineer used claude code yesterday to investigate authentication flows in a legacy monolith, building up significant context over a 2-hour session. today she wants to continue that specific investigation. she&#x27;s worked on three other codebases since then and knows the session was named &quot;auth-deep-dive&quot;.
+
+how should she resume? hôm qua một kỹ sư dùng claude code để điều tra luồng xác thực trong một hệ thống monolith cũ, tích lũy nhiều ngữ cảnh qua phiên 2 tiếng. hôm nay cô ấy muốn tiếp tục đúng phiên điều tra đó. cô ấy đã làm việc trên ba codebase khác kể từ lúc đó và biết phiên hôm qua được đặt tên là &quot;auth-deep-dive&quot;.
+
+cô ấy nên khôi phục phiên bằng cách nào?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 92</span>
+                <span class="q-sub">Hiển thị 12/20 trên trang</span>
+                <span class="q-topic">Claude Code CLI · Resuming Named Sessions (--resume vs --continue)</span>
+            </div>
+            <span class="status-pill" id="status-q92">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. An engineer used Claude Code yesterday to investigate authentication flows in a legacy monolith, building up significant context over a 2-hour session. Today she wants to continue that specific investigation. She&#x27;s worked on three other codebases since then and knows the session was named &quot;auth-deep-dive&quot;.<br><br>How should she resume?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="92" data-opt="A" data-correct="true">
+            <input type="radio" name="q_92" value="A" onchange="selectOption(92, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Use `--resume auth-deep-dive` to load that specific session by name</span>
+        </label>
+        
+        <label class="option-item" data-q="92" data-opt="B" data-correct="false">
+            <input type="radio" name="q_92" value="B" onchange="selectOption(92, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Use `--continue` to pick up where the most recent conversation left off</span>
+        </label>
+        
+        <label class="option-item" data-q="92" data-opt="C" data-correct="false">
+            <input type="radio" name="q_92" value="C" onchange="selectOption(92, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Start fresh and re-read the same files</span>
+        </label>
+        
+        <label class="option-item" data-q="92" data-opt="D" data-correct="false">
+            <input type="radio" name="q_92" value="D" onchange="selectOption(92, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Use `--session-id` with the UUID from yesterday&#x27;s session transcript file</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(92)" id="btn-q92">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q92"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q92" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hôm qua một kỹ sư dùng Claude Code để điều tra luồng xác thực trong một hệ thống monolith cũ, tích lũy nhiều ngữ cảnh qua phiên 2 tiếng. Hôm nay cô ấy muốn tiếp tục đúng phiên điều tra đó. Cô ấy đã làm việc trên ba codebase khác kể từ lúc đó và biết phiên hôm qua được đặt tên là &quot;auth-deep-dive&quot;.<br><br>Cô ấy nên khôi phục phiên bằng cách nào?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Dùng `--resume auth-deep-dive` để tải đúng phiên cụ thể đó theo tên <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Dùng `--continue` để tiếp tục từ cuộc hội thoại gần nhất</li><li><strong>C.</strong> Bắt đầu phiên mới và đọc lại toàn bộ các file cũ</li><li><strong>D.</strong> Dùng `--session-id` kèm mã UUID lấy từ file transcript của phiên hôm qua</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Vì cô ấy đã làm việc trên ba codebase khác sau phiên hôm qua và biết rõ tên phiên là &quot;auth-deep-dive&quot;, lệnh `--resume auth-deep-dive` mở lại chính xác phiên điều tra đó cùng toàn bộ ngữ cảnh đã tích lũy.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: `--continue` chỉ tiếp tục cuộc hội thoại gần nhất nên sẽ mở nhầm một trong ba codebase mới làm gần đây.</li><li>C sai: Tạo phiên mới và đọc lại từ đầu làm mất toàn bộ ngữ cảnh suy luận sau 2 tiếng làm việc.</li><li>D sai: Khi đã có sẵn tên phiên, dùng `--resume auth-deep-dive` trực tiếp và đơn giản hơn việc phải đi tra cứu UUID trong file transcript.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q93" data-search="claude agent sdk · tracing function callers across wrapper modules you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers. an engineer asks the agent to find all callers of a function before removing it. the function is defined in a core library but is also exposed through wrapper modules that rename the function for domain-specific use (e.g., `calculatetax` in the library becomes `computeordertax` in the orders module).
+
+what exploration strategy will most reliably identify all callers? một kỹ sư yêu cầu agent tìm tất cả các nơi gọi (callers) của một hàm trước khi xóa hàm đó. hàm được định nghĩa trong thư viện lõi nhưng cũng được phơi bày qua các wrapper module có đổi tên hàm theo từng nghiệp vụ (ví dụ `calculatetax` trong thư viện trở thành `computeordertax` trong module orders).
+
+chiến lược khảo sát nào sẽ xác định đáng tin cậy nhất tất cả các nơi gọi hàm?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 93</span>
+                <span class="q-sub">Hiển thị 13/20 trên trang</span>
+                <span class="q-topic">Claude Agent SDK · Tracing Function Callers Across Wrapper Modules</span>
+            </div>
+            <span class="status-pill" id="status-q93">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. An engineer asks the agent to find all callers of a function before removing it. The function is defined in a core library but is also exposed through wrapper modules that rename the function for domain-specific use (e.g., `calculateTax` in the library becomes `computeOrderTax` in the orders module).<br><br>What exploration strategy will most reliably identify all callers?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="93" data-opt="A" data-correct="false">
+            <input type="radio" name="q_93" value="A" onchange="selectOption(93, 'A', 'D')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Search for the function name in project documentation to understand intended usage patterns and navigate to documented integration points.</span>
+        </label>
+        
+        <label class="option-item" data-q="93" data-opt="B" data-correct="false">
+            <input type="radio" name="q_93" value="B" onchange="selectOption(93, 'B', 'D')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Use Grep to find all files that import from the library or wrapper modules, then read each file to check whether it uses the function.</span>
+        </label>
+        
+        <label class="option-item" data-q="93" data-opt="C" data-correct="false">
+            <input type="radio" name="q_93" value="C" onchange="selectOption(93, 'C', 'D')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Use Grep to search for the function&#x27;s original name across the codebase.</span>
+        </label>
+        
+        <label class="option-item" data-q="93" data-opt="D" data-correct="true">
+            <input type="radio" name="q_93" value="D" onchange="selectOption(93, 'D', 'D')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Read the library and wrapper modules to identify all exposed names for the function, then Grep for each name across the codebase.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(93)" id="btn-q93">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q93"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q93" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: D</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Một kỹ sư yêu cầu agent tìm tất cả các nơi gọi (callers) của một hàm trước khi xóa hàm đó. Hàm được định nghĩa trong thư viện lõi nhưng cũng được phơi bày qua các wrapper module có đổi tên hàm theo từng nghiệp vụ (ví dụ `calculateTax` trong thư viện trở thành `computeOrderTax` trong module orders).<br><br>Chiến lược khảo sát nào sẽ xác định đáng tin cậy nhất tất cả các nơi gọi hàm?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Tìm tên hàm trong tài liệu dự án để hiểu mẫu sử dụng dự kiến và điều hướng tới các điểm tích hợp được ghi chép.</li><li><strong>B.</strong> Dùng Grep tìm mọi file import từ thư viện hoặc các wrapper module, sau đó đọc từng file để kiểm tra xem file đó có dùng hàm không.</li><li><strong>C.</strong> Dùng Grep tìm kiếm tên gốc của hàm trên toàn bộ codebase.</li><li class="vi-opt-correct"><strong>D.</strong> Đọc thư viện lõi và các wrapper module để xác định mọi tên được phơi bày của hàm, sau đó dùng Grep tìm từng tên trên toàn bộ codebase. <span class="tag-correct">Đáp án đúng</span></li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án D đúng?</h4>
+                <p>Đọc thư viện lõi và các wrapper module trước giúp thu thập đầy đủ mọi bí danh/tên hàm đã đổi (như `calculateTax` và `computeOrderTax`), sau đó Grep từng tên trên toàn codebase sẽ tìm chính xác mọi điểm gọi mà không bỏ sót.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Tài liệu thường không liệt kê đầy đủ mọi lời gọi thực tế trong code.</li><li>B sai: Đọc thủ công mọi file có import thư viện/wrapper tốn nhiều ngữ cảnh và kém chính xác hơn Grep trực tiếp theo danh sách tên hàm đầy đủ.</li><li>C sai: Chỉ Grep tên gốc sẽ bỏ sót hoàn toàn các lời gọi thông qua tên wrapper đã đổi.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q94" data-search="structured data extraction · schema &amp; prompt normalization rules you are building a structured data extraction system using claude. the system extracts information from unstructured documents, validates the output using javascript object notation (json) schemas, and maintains high accuracy. it must handle edge cases gracefully and integrate with downstream systems. your extraction pipeline processes restaurant menus and must output structured json with fields for item names, descriptions, prices, and dietary tags. some menus use inconsistent formatting – prices as &quot;$12&quot; vs &quot;12.00&quot;, dietary info as icons vs text.
+
+what&#x27;s the most reliable approach? pipeline trích xuất dữ liệu của bạn xử lý thực đơn nhà hàng và phải xuất ra json có cấu trúc gồm các trường: tên món, mô tả, giá và nhãn chế độ ăn kiêng (dietary tags). một số thực đơn dùng định dạng không đồng nhất – giá ghi kiểu &quot;$12&quot; so với &quot;12.00&quot;, thông tin ăn kiêng dạng biểu tượng (icons) so với văn bản.
+
+cách tiếp cận đáng tin cậy nhất là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 94</span>
+                <span class="q-sub">Hiển thị 14/20 trên trang</span>
+                <span class="q-topic">Structured Data Extraction · Schema &amp; Prompt Normalization Rules</span>
+            </div>
+            <span class="status-pill" id="status-q94">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Your extraction pipeline processes restaurant menus and must output structured JSON with fields for item names, descriptions, prices, and dietary tags. Some menus use inconsistent formatting – prices as &quot;$12&quot; vs &quot;12.00&quot;, dietary info as icons vs text.<br><br>What&#x27;s the most reliable approach?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="94" data-opt="A" data-correct="true">
+            <input type="radio" name="q_94" value="A" onchange="selectOption(94, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Define a strict output schema and include format normalization rules in your prompt.</span>
+        </label>
+        
+        <label class="option-item" data-q="94" data-opt="B" data-correct="false">
+            <input type="radio" name="q_94" value="B" onchange="selectOption(94, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Extract data as-is and normalize formats in post-processing code after Claude returns.</span>
+        </label>
+        
+        <label class="option-item" data-q="94" data-opt="C" data-correct="false">
+            <input type="radio" name="q_94" value="C" onchange="selectOption(94, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Use separate extraction calls for each field to ensure consistent handling of each type.</span>
+        </label>
+        
+        <label class="option-item" data-q="94" data-opt="D" data-correct="false">
+            <input type="radio" name="q_94" value="D" onchange="selectOption(94, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Request multiple extraction attempts per document and select the most common format.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(94)" id="btn-q94">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q94"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q94" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Pipeline trích xuất dữ liệu của bạn xử lý thực đơn nhà hàng và phải xuất ra JSON có cấu trúc gồm các trường: tên món, mô tả, giá và nhãn chế độ ăn kiêng (dietary tags). Một số thực đơn dùng định dạng không đồng nhất – giá ghi kiểu &quot;$12&quot; so với &quot;12.00&quot;, thông tin ăn kiêng dạng biểu tượng (icons) so với văn bản.<br><br>Cách tiếp cận đáng tin cậy nhất là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Định nghĩa output schema nghiêm ngặt và đưa các quy tắc chuẩn hóa định dạng vào prompt của bạn. <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Trích xuất dữ liệu nguyên trạng và chuẩn hóa định dạng trong code hậu xử lý sau khi Claude trả kết quả.</li><li><strong>C.</strong> Dùng các lời gọi trích xuất riêng biệt cho từng trường để đảm bảo xử lý nhất quán từng loại dữ liệu.</li><li><strong>D.</strong> Yêu cầu trích xuất nhiều lần cho mỗi tài liệu và chọn định dạng xuất hiện phổ biến nhất.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Kết hợp JSON schema nghiêm ngặt (đảm bảo kiểu dữ liệu và cấu trúc) với quy tắc chuẩn hóa rõ ràng trong prompt (quy đổi giá và biểu tượng/văn bản ăn kiêng về chuẩn thống nhất) giúp chuẩn hóa chính xác ngay tại bước trích xuất.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Viết code hậu xử lý để dịch mọi biến thể icon và định dạng văn bản tự do dễ giòn gãy và bỏ sót trường hợp biên.</li><li>C sai: Tách riêng từng lời gọi API cho mỗi trường làm tăng chi phí, độ trễ và dễ làm lệch liên kết giữa các trường của cùng một món.</li><li>D sai: Gọi nhiều lần rồi chọn mẫu phổ biến vừa tốn chi phí vừa không ép dữ liệu về đúng định dạng chuẩn mong muốn.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q95" data-search="structured data extraction · segment-level validation before automation you are building a structured data extraction system using claude. the system extracts information from unstructured documents, validates the output using javascript object notation (json) schemas, and maintains high accuracy. it must handle edge cases gracefully and integrate with downstream systems. your system has been operating with 100% human review for 3 months. analysis shows that extractions with model confidence ≥90% have 97% accuracy overall. to reduce reviewer workload, you plan to automate high-confidence extractions.
+
+before deploying, what validation step is most critical? hệ thống trích xuất của bạn đã vận hành với 100% con người rà soát trong 3 tháng. phân tích cho thấy các bản trích xuất có độ tin cậy mô hình ≥90% đạt độ chính xác tổng thể 97%. để giảm tải cho người rà soát, bạn dự định tự động hóa các bản trích xuất có độ tin cậy cao này.
+
+trước khi triển khai, bước kiểm chứng nào là quan trọng nhất?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 95</span>
+                <span class="q-sub">Hiển thị 15/20 trên trang</span>
+                <span class="q-topic">Structured Data Extraction · Segment-Level Validation Before Automation</span>
+            </div>
+            <span class="status-pill" id="status-q95">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Your system has been operating with 100% human review for 3 months. Analysis shows that extractions with model confidence ≥90% have 97% accuracy overall. To reduce reviewer workload, you plan to automate high-confidence extractions.<br><br>Before deploying, what validation step is most critical?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="95" data-opt="A" data-correct="false">
+            <input type="radio" name="q_95" value="A" onchange="selectOption(95, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Verify that 97% accuracy meets requirements for all downstream systems that consume the extracted data.</span>
+        </label>
+        
+        <label class="option-item" data-q="95" data-opt="B" data-correct="true">
+            <input type="radio" name="q_95" value="B" onchange="selectOption(95, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Analyze accuracy by document type and field to verify high-confidence extractions perform consistently across all segments, not just in aggregate.</span>
+        </label>
+        
+        <label class="option-item" data-q="95" data-opt="C" data-correct="false">
+            <input type="radio" name="q_95" value="C" onchange="selectOption(95, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Compare accuracy at different confidence thresholds (85%, 90%, 96%) to find the optimal cutoff that maximizes automation while minimizing errors.</span>
+        </label>
+        
+        <label class="option-item" data-q="95" data-opt="D" data-correct="false">
+            <input type="radio" name="q_95" value="D" onchange="selectOption(95, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Run a two-week pilot routing 25% of high-confidence extractions directly to downstream systems and monitor error reports.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(95)" id="btn-q95">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q95"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q95" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống trích xuất của bạn đã vận hành với 100% con người rà soát trong 3 tháng. Phân tích cho thấy các bản trích xuất có độ tin cậy mô hình ≥90% đạt độ chính xác tổng thể 97%. Để giảm tải cho người rà soát, bạn dự định tự động hóa các bản trích xuất có độ tin cậy cao này.<br><br>Trước khi triển khai, bước kiểm chứng nào là quan trọng nhất?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Xác minh rằng mức chính xác 97% đáp ứng yêu cầu của tất cả các hệ thống downstream tiêu thụ dữ liệu trích xuất.</li><li class="vi-opt-correct"><strong>B.</strong> Phân tích độ chính xác theo từng loại tài liệu và từng trường dữ liệu để xác minh các bản trích xuất độ tin cậy cao hoạt động nhất quán trên mọi phân khúc, chứ không chỉ tính gộp chung. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> So sánh độ chính xác ở các ngưỡng tin cậy khác nhau (85%, 90%, 96%) để tìm điểm cắt tối ưu giúp tối đa hóa tự động hóa và giảm thiểu lỗi.</li><li><strong>D.</strong> Chạy thử nghiệm 2 tuần định tuyến 25% bản trích xuất độ tin cậy cao thẳng sang hệ thống downstream và theo dõi báo cáo lỗi.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Chỉ số tổng hợp 97% có thể che giấu sự sụt giảm độ chính xác nghiêm trọng ở một số loại tài liệu hiếm hoặc trường dữ liệu khó. Phân tích chi tiết theo từng loại tài liệu và từng trường giúp đảm bảo an toàn trên mọi phân khúc trước khi bỏ bước duyệt thủ công.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Đối chiếu con số tổng hợp 97% vẫn bỏ qua rủi ro một trường quan trọng hoặc một loại tài liệu cụ thể có tỷ lệ lỗi cao.</li><li>C sai: Tinh chỉnh ngưỡng điểm cắt trên số liệu gộp chưa kiểm tra sự đồng đều giữa các loại tài liệu và trường dữ liệu.</li><li>D sai: Đẩy thẳng 25% dữ liệu vào hệ thống downstream trước khi kiểm tra theo phân khúc có thể đưa lỗi cục bộ vào dữ liệu vận hành.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q96" data-search="structured data extraction · few-shot examples for extraction granularity you are building a structured data extraction system using claude. the system extracts information from unstructured documents, validates the output using javascript object notation (json) schemas, and maintains high accuracy. it must handle edge cases gracefully and integrate with downstream systems. your schema includes a `skills: string[]` field. production monitoring reveals three consistency issues:
+(1) compound phrases like &quot;python and sql&quot; are sometimes kept as one entry, sometimes split;
+(2) implied but unstated skills occasionally appear in extractions;
+(3) similar documents produce wildly different array lengths (5-10 vs 40+ entries).
+
+your prompt currently says &quot;extract all skills mentioned.&quot; what&#x27;s the most effective improvement? schema của bạn có trường `skills: string[]`. giám sát thực tế cho thấy ba vấn đề về tính nhất quán:
+(1) các cụm ghép như &quot;python and sql&quot; lúc thì giữ nguyên một mục, lúc thì tách ra;
+(2) các kỹ năng suy diễn ngầm nhưng không được nêu rõ thỉnh thoảng xuất hiện;
+(3) các tài liệu tương tự lại cho ra độ dài mảng chênh lệch rất lớn (5-10 so với 40+ mục).
+
+prompt hiện tại chỉ ghi &quot;extract all skills mentioned.&quot; cải tiến nào hiệu quả nhất?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 96</span>
+                <span class="q-sub">Hiển thị 16/20 trên trang</span>
+                <span class="q-topic">Structured Data Extraction · Few-Shot Examples for Extraction Granularity</span>
+            </div>
+            <span class="status-pill" id="status-q96">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Your schema includes a `skills: string[]` field. Production monitoring reveals three consistency issues:<br>(1) compound phrases like &quot;Python and SQL&quot; are sometimes kept as one entry, sometimes split;<br>(2) implied but unstated skills occasionally appear in extractions;<br>(3) similar documents produce wildly different array lengths (5-10 vs 40+ entries).<br><br>Your prompt currently says &quot;Extract all skills mentioned.&quot; What&#x27;s the most effective improvement?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="96" data-opt="A" data-correct="true">
+            <input type="radio" name="q_96" value="A" onchange="selectOption(96, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Add few-shot examples demonstrating compound phrase handling, explicit mention criteria, and appropriate entry granularity.</span>
+        </label>
+        
+        <label class="option-item" data-q="96" data-opt="B" data-correct="false">
+            <input type="radio" name="q_96" value="B" onchange="selectOption(96, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add post-extraction normalization that maps skills to a canonical taxonomy and deduplicates similar entries.</span>
+        </label>
+        
+        <label class="option-item" data-q="96" data-opt="C" data-correct="false">
+            <input type="radio" name="q_96" value="C" onchange="selectOption(96, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Enrich the schema to `{skill: string, confidence: float, source_quote: string}[]` to capture extraction metadata.</span>
+        </label>
+        
+        <label class="option-item" data-q="96" data-opt="D" data-correct="false">
+            <input type="radio" name="q_96" value="D" onchange="selectOption(96, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Add constraints: &quot;Extract 10-20 skills maximum, one skill per entry, only explicitly named skills.&quot;</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(96)" id="btn-q96">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q96"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q96" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Schema của bạn có trường `skills: string[]`. Giám sát thực tế cho thấy ba vấn đề về tính nhất quán:<br>(1) các cụm ghép như &quot;Python and SQL&quot; lúc thì giữ nguyên một mục, lúc thì tách ra;<br>(2) các kỹ năng suy diễn ngầm nhưng không được nêu rõ thỉnh thoảng xuất hiện;<br>(3) các tài liệu tương tự lại cho ra độ dài mảng chênh lệch rất lớn (5-10 so với 40+ mục).<br><br>Prompt hiện tại chỉ ghi &quot;Extract all skills mentioned.&quot; Cải tiến nào hiệu quả nhất?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Thêm các ví dụ mẫu (few-shot examples) minh họa cách xử lý cụm từ ghép, tiêu chí nêu rõ ràng và mức độ chi tiết (granularity) phù hợp của từng mục. <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Thêm bước chuẩn hóa hậu trích xuất ánh xạ kỹ năng về bảng phân loại chuẩn và khử trùng lặp các mục tương tự.</li><li><strong>C.</strong> Mở rộng schema thành `{skill: string, confidence: float, source_quote: string}[]` để thu thập metadata trích xuất.</li><li><strong>D.</strong> Thêm ràng buộc: &quot;Trích xuất tối đa 10-20 kỹ năng, mỗi mục một kỹ năng, chỉ lấy các kỹ năng được nêu tên rõ ràng.&quot;</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Few-shot examples minh họa trực quan quy ước tách cụm từ ghép, ranh giới giữa kỹ năng nêu tường minh và suy diễn, cũng như độ chi tiết chuẩn mực, giúp mô hình ổn định đầu ra mà không bị gò bó bởi giới hạn số lượng cứng nhắc.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Hậu xử lý ánh xạ taxonomy không ngăn được việc mô hình tự suy diễn kỹ năng không có trong văn bản hoặc dao động lớn về độ chi tiết.</li><li>C sai: Thêm metadata vào schema giúp truy vết nhưng không định nghĩa quy ước phân tách cụm ghép hay độ chi tiết trích xuất.</li><li>D sai: Ép giới hạn cứng 10-20 kỹ năng là thiếu thực tế vì tài liệu ngắn có thể ít hơn 10 kỹ năng và tài liệu dài có thể có trên 20 kỹ năng hợp lệ.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q97" data-search="structured data extraction · preventing hallucinations on nullable fields you are building a structured data extraction system using claude. the system extracts information from unstructured documents, validates the output using javascript object notation (json) schemas, and maintains high accuracy. it must handle edge cases gracefully and integrate with downstream systems. your system extracts event metadata (date, location, organizer, attendee_count) from news articles using a json schema with all nullable fields. during evaluation, you observe the model frequently generates plausible but incorrect values for fields not mentioned in the article – for example, outputting &quot;500&quot; for attendee_count when the source contains no attendance information.
+
+what&#x27;s the most effective way to reduce these false extractions? hệ thống của bạn trích xuất metadata sự kiện (date, location, organizer, attendee_count) từ các bài báo bằng json schema với tất cả các trường đều có thể nhận giá trị null (nullable). khi đánh giá, bạn thấy mô hình thường xuyên tự sinh giá trị nghe có vẻ hợp lý nhưng sai cho các trường không được đề cập trong bài báo – ví dụ xuất &quot;500&quot; cho attendee_count khi nguồn không có thông tin số người tham dự.
+
+cách hiệu quả nhất để giảm các trích xuất sai này là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 97</span>
+                <span class="q-sub">Hiển thị 17/20 trên trang</span>
+                <span class="q-topic">Structured Data Extraction · Preventing Hallucinations on Nullable Fields</span>
+            </div>
+            <span class="status-pill" id="status-q97">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Your system extracts event metadata (date, location, organizer, attendee_count) from news articles using a JSON schema with all nullable fields. During evaluation, you observe the model frequently generates plausible but incorrect values for fields not mentioned in the article – for example, outputting &quot;500&quot; for attendee_count when the source contains no attendance information.<br><br>What&#x27;s the most effective way to reduce these false extractions?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="97" data-opt="A" data-correct="true">
+            <input type="radio" name="q_97" value="A" onchange="selectOption(97, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Add prompt instructions to return null for any field where information is not directly stated in the source.</span>
+        </label>
+        
+        <label class="option-item" data-q="97" data-opt="B" data-correct="false">
+            <input type="radio" name="q_97" value="B" onchange="selectOption(97, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Make all schema fields required (non-nullable) with strict validation rules to ensure the model only outputs verifiable data.</span>
+        </label>
+        
+        <label class="option-item" data-q="97" data-opt="C" data-correct="false">
+            <input type="radio" name="q_97" value="C" onchange="selectOption(97, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Add a post-processing step using a second LLM call to verify each extracted value exists in the source document.</span>
+        </label>
+        
+        <label class="option-item" data-q="97" data-opt="D" data-correct="false">
+            <input type="radio" name="q_97" value="D" onchange="selectOption(97, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Upgrade to a more capable model tier with improved instruction-following to reduce hallucination tendencies.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(97)" id="btn-q97">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q97"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q97" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống của bạn trích xuất metadata sự kiện (date, location, organizer, attendee_count) từ các bài báo bằng JSON schema với tất cả các trường đều có thể nhận giá trị null (nullable). Khi đánh giá, bạn thấy mô hình thường xuyên tự sinh giá trị nghe có vẻ hợp lý nhưng sai cho các trường không được đề cập trong bài báo – ví dụ xuất &quot;500&quot; cho attendee_count khi nguồn không có thông tin số người tham dự.<br><br>Cách hiệu quả nhất để giảm các trích xuất sai này là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Thêm chỉ dẫn trong prompt yêu cầu trả về null cho bất kỳ trường nào mà thông tin không được nêu trực tiếp trong nguồn. <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Chuyển tất cả các trường schema thành bắt buộc (non-nullable) với quy tắc xác thực nghiêm ngặt để đảm bảo mô hình chỉ xuất dữ liệu kiểm chứng được.</li><li><strong>C.</strong> Thêm bước hậu xử lý dùng lời gọi LLM thứ hai để xác minh từng giá trị trích xuất có tồn tại trong tài liệu nguồn hay không.</li><li><strong>D.</strong> Nâng cấp lên tầng mô hình mạnh hơn với khả năng tuân thủ chỉ dẫn tốt hơn để giảm xu hướng ảo giác (hallucination).</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Schema đã cho phép giá trị `null`, nên chỉ dẫn rõ trong prompt yêu cầu trả về `null` khi thông tin không được nêu trực tiếp trong nguồn sẽ ngăn mô hình tự đoán/bịa số liệu hợp lý để lấp chỗ trống.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Đặt các trường thành non-nullable càng ép mô hình phải bịa ra một giá trị khi bài báo không nhắc đến thông tin đó.</li><li>C sai: Gọi thêm LLM thứ hai để hậu kiểm làm tăng gấp đôi độ trễ và chi phí trong khi chỉ dẫn rõ ở prompt giải quyết ngay từ đầu.</li><li>D sai: Đổi model mạnh hơn mà không quy định rõ quy tắc trả về `null` khi thiếu dữ liệu vẫn dễ gặp tình trạng mô hình điền giá trị suy đoán.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q98" data-search="structured data extraction · handling edge cases via few-shot feedback you are building a structured data extraction system using claude. the system extracts information from unstructured documents, validates the output using javascript object notation (json) schemas, and maintains high accuracy. it must handle edge cases gracefully and integrate with downstream systems. your system has been running for 3 weeks and human reviewers have corrected 847 extractions. analysis reveals a recurring pattern: when recipes use informal measurements like &quot;a handful&quot; or &quot;a splash,&quot; the model either invents specific amounts or leaves fields empty – accounting for 23% of all corrections.
+
+how should you use this feedback to improve extraction accuracy? hệ thống của bạn đã chạy được 3 tuần và người rà soát đã sửa 847 bản trích xuất. phân tích cho thấy một mẫu lỗi lặp lại: khi công thức nấu ăn dùng đơn vị đo lường ước lệ như &quot;a handful&quot; (một nắm) hoặc &quot;a splash&quot; (một chút), mô hình hoặc tự bịa định lượng cụ thể hoặc bỏ trống trường dữ liệu – chiếm tới 23% tổng số lần chỉnh sửa.
+
+bạn nên sử dụng phản hồi này như thế nào để cải thiện độ chính xác trích xuất?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 98</span>
+                <span class="q-sub">Hiển thị 18/20 trên trang</span>
+                <span class="q-topic">Structured Data Extraction · Handling Edge Cases via Few-Shot Feedback</span>
+            </div>
+            <span class="status-pill" id="status-q98">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Your system has been running for 3 weeks and human reviewers have corrected 847 extractions. Analysis reveals a recurring pattern: when recipes use informal measurements like &quot;a handful&quot; or &quot;a splash,&quot; the model either invents specific amounts or leaves fields empty – accounting for 23% of all corrections.<br><br>How should you use this feedback to improve extraction accuracy?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="98" data-opt="A" data-correct="false">
+            <input type="radio" name="q_98" value="A" onchange="selectOption(98, 'A', 'C')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Update your JSON schema to add a &quot;measurement_type&quot; enum field (precise/informal).</span>
+        </label>
+        
+        <label class="option-item" data-q="98" data-opt="B" data-correct="false">
+            <input type="radio" name="q_98" value="B" onchange="selectOption(98, 'B', 'C')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Implement a post-processing layer that uses pattern matching to detect informal measurement phrases in source text and automatically populate values when the extraction is empty.</span>
+        </label>
+        
+        <label class="option-item" data-q="98" data-opt="C" data-correct="true">
+            <input type="radio" name="q_98" value="C" onchange="selectOption(98, 'C', 'C')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Add few-shot examples to your prompt demonstrating correct handling of informal measurements – extracting them verbatim rather than converting or omitting them.</span>
+        </label>
+        
+        <label class="option-item" data-q="98" data-opt="D" data-correct="false">
+            <input type="radio" name="q_98" value="D" onchange="selectOption(98, 'D', 'C')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Fine-tune the model on the 847 corrected extractions.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(98)" id="btn-q98">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q98"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q98" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: C</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống của bạn đã chạy được 3 tuần và người rà soát đã sửa 847 bản trích xuất. Phân tích cho thấy một mẫu lỗi lặp lại: khi công thức nấu ăn dùng đơn vị đo lường ước lệ như &quot;a handful&quot; (một nắm) hoặc &quot;a splash&quot; (một chút), mô hình hoặc tự bịa định lượng cụ thể hoặc bỏ trống trường dữ liệu – chiếm tới 23% tổng số lần chỉnh sửa.<br><br>Bạn nên sử dụng phản hồi này như thế nào để cải thiện độ chính xác trích xuất?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Cập nhật JSON schema để thêm trường enum &quot;measurement_type&quot; (precise/informal).</li><li><strong>B.</strong> Triển khai lớp hậu xử lý dùng pattern matching để phát hiện các cụm đo lường ước lệ trong văn bản nguồn và tự động điền giá trị khi trường bị trống.</li><li class="vi-opt-correct"><strong>C.</strong> Thêm các ví dụ mẫu (few-shot examples) vào prompt minh họa cách xử lý đúng các đơn vị đo lường ước lệ – trích xuất nguyên văn thay vì quy đổi hay bỏ sót. <span class="tag-correct">Đáp án đúng</span></li><li><strong>D.</strong> Fine-tune mô hình trên 847 bản trích xuất đã được chỉnh sửa.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án C đúng?</h4>
+                <p>Phân tích lỗi từ human review đã chỉ ra một mẫu trường hợp biên rõ ràng (23% lỗi). Bổ sung few-shot examples minh họa việc trích xuất nguyên văn các cụm từ đo lường ước lệ giúp mô hình xử lý nhất quán mà không tự bịa số liệu hay bỏ sót.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Thêm trường phân loại `measurement_type` không sửa lỗi mô hình tự bịa số lượng hoặc bỏ trống trường giá trị đo lường.</li><li>B sai: Dùng regex/pattern matching hậu xử lý dễ bỏ sót cách diễn đạt tự nhiên và không ngăn việc mô hình tự bịa định lượng sai từ trước.</li><li>D sai: Fine-tuning tốn kém và phức tạp hơn nhiều so với việc dùng few-shot prompting để định hướng quy tắc trích xuất nguyên văn.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q99" data-search="tool use &amp; orchestration · enforcing tool ordering with tool_choice you are building a structured data extraction system using claude. the system extracts information from unstructured documents, validates the output using javascript object notation (json) schemas, and maintains high accuracy. it must handle edge cases gracefully and integrate with downstream systems. your pipeline uses a tool called `extract_metadata` with a json schema for paper details. you&#x27;ve also defined `lookup_citations` and `verify_doi` tools for enrichment. during testing, you notice that when users include requests like &quot;extract the metadata and tell me how cited it is,&quot; claude sometimes calls `lookup_citations` first, which fails because it needs the doi that `extract_metadata` would provide.
+
+what&#x27;s the most effective way to ensure structured metadata extraction happens first? pipeline của bạn dùng công cụ `extract_metadata` với json schema để lấy thông tin bài báo, cùng các công cụ làm giàu dữ liệu `lookup_citations` và `verify_doi`. khi kiểm thử yêu cầu như &quot;trích xuất metadata và cho biết bài báo được trích dẫn bao nhiêu lần&quot;, claude đôi khi gọi `lookup_citations` trước và bị lỗi vì cần mã doi do `extract_metadata` cung cấp.
+
+cách hiệu quả nhất để đảm bảo việc trích xuất metadata có cấu trúc luôn diễn ra trước là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 99</span>
+                <span class="q-sub">Hiển thị 19/20 trên trang</span>
+                <span class="q-topic">Tool Use &amp; Orchestration · Enforcing Tool Ordering with tool_choice</span>
+            </div>
+            <span class="status-pill" id="status-q99">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Your pipeline uses a tool called `extract_metadata` with a JSON schema for paper details. You&#x27;ve also defined `lookup_citations` and `verify_doi` tools for enrichment. During testing, you notice that when users include requests like &quot;extract the metadata and tell me how cited it is,&quot; Claude sometimes calls `lookup_citations` first, which fails because it needs the DOI that `extract_metadata` would provide.<br><br>What&#x27;s the most effective way to ensure structured metadata extraction happens first?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="99" data-opt="A" data-correct="false">
+            <input type="radio" name="q_99" value="A" onchange="selectOption(99, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Set `tool_choice` to `{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;extract_metadata&quot;}` for every API call in the pipeline, ensuring Claude always extracts metadata before any enrichment can occur.</span>
+        </label>
+        
+        <label class="option-item" data-q="99" data-opt="B" data-correct="true">
+            <input type="radio" name="q_99" value="B" onchange="selectOption(99, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Set `tool_choice` to `{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;extract_metadata&quot;}` and process the enrichment requests in subsequent turns after receiving the extracted metadata.</span>
+        </label>
+        
+        <label class="option-item" data-q="99" data-opt="C" data-correct="false">
+            <input type="radio" name="q_99" value="C" onchange="selectOption(99, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Set `tool_choice` to `&quot;auto&quot;` and reorder the tool definitions so `extract_metadata` appears first in the tools array, since Claude prioritizes earlier-listed tools.</span>
+        </label>
+        
+        <label class="option-item" data-q="99" data-opt="D" data-correct="false">
+            <input type="radio" name="q_99" value="D" onchange="selectOption(99, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Set `tool_choice` to `&quot;any&quot;` so Claude must use a tool, combined with system prompt instructions prioritizing `extract_metadata`.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(99)" id="btn-q99">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q99"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q99" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Pipeline của bạn dùng công cụ `extract_metadata` với JSON schema để lấy thông tin bài báo, cùng các công cụ làm giàu dữ liệu `lookup_citations` và `verify_doi`. Khi kiểm thử yêu cầu như &quot;trích xuất metadata và cho biết bài báo được trích dẫn bao nhiêu lần&quot;, Claude đôi khi gọi `lookup_citations` trước và bị lỗi vì cần mã DOI do `extract_metadata` cung cấp.<br><br>Cách hiệu quả nhất để đảm bảo việc trích xuất metadata có cấu trúc luôn diễn ra trước là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Đặt `tool_choice` thành `{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;extract_metadata&quot;}` cho mọi lời gọi API trong pipeline để đảm bảo Claude luôn trích xuất metadata trước mọi bước làm giàu.</li><li class="vi-opt-correct"><strong>B.</strong> Đặt `tool_choice` thành `{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;extract_metadata&quot;}` ở bước đầu và xử lý các yêu cầu làm giàu dữ liệu ở các lượt tiếp theo sau khi đã nhận được metadata trích xuất. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Đặt `tool_choice` thành `&quot;auto&quot;` và sắp xếp lại định nghĩa công cụ để `extract_metadata` đứng đầu mảng tools vì Claude ưu tiên công cụ liệt kê trước.</li><li><strong>D.</strong> Đặt `tool_choice` thành `&quot;any&quot;` để Claude bắt buộc dùng một công cụ, kết hợp chỉ dẫn trong system prompt ưu tiên `extract_metadata`.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Ép `tool_choice` chọn `extract_metadata` ở lượt gọi đầu tiên đảm bảo luôn lấy được DOI trước, sau đó ở các lượt tiếp theo khi DOI đã có trong ngữ cảnh, mô hình mới gọi `lookup_citations` hoặc `verify_doi`.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Nếu áp đặt `extract_metadata` cho mọi lời gọi API trong toàn bộ pipeline thì mô hình sẽ không bao giờ gọi được các công cụ enrichment ở bước sau.</li><li>C sai: Với `tool_choice: &quot;auto&quot;`, thứ tự khai báo trong mảng `tools` không đảm bảo cưỡng chế thứ tự gọi công cụ.</li><li>D sai: `tool_choice: &quot;any&quot;` chỉ bắt buộc gọi một công cụ bất kỳ nên mô hình vẫn có thể gọi nhầm `lookup_citations` trước.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q100" data-search="structured data extraction · schema design (optional vs required fields) you are building a structured data extraction system using claude. the system extracts information from unstructured documents, validates the output using javascript object notation (json) schemas, and maintains high accuracy. it must handle edge cases gracefully and integrate with downstream systems. testing reveals that when source documents are missing certain specifications, the model fabricates plausible-sounding values to satisfy your schema&#x27;s required fields. for example, a document mentioning only dimensions receives a fabricated &quot;weight: 2.3 kg&quot; in the extraction output.
+
+what schema design change most effectively addresses this hallucination behavior? kiểm thử cho thấy khi tài liệu nguồn thiếu một số thông số kỹ thuật, mô hình tự bịa ra các giá trị nghe có vẻ hợp lý để đáp ứng các trường bắt buộc (required fields) trong schema của bạn. ví dụ, một tài liệu chỉ nêu kích thước lại nhận giá trị bịa đặt &quot;weight: 2.3 kg&quot; trong kết quả trích xuất.
+
+thay đổi thiết kế schema nào giải quyết hiệu quả nhất hành vi ảo giác (hallucination) này?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 100</span>
+                <span class="q-sub">Hiển thị 20/20 trên trang</span>
+                <span class="q-topic">Structured Data Extraction · Schema Design (Optional vs Required Fields)</span>
+            </div>
+            <span class="status-pill" id="status-q100">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Testing reveals that when source documents are missing certain specifications, the model fabricates plausible-sounding values to satisfy your schema&#x27;s required fields. For example, a document mentioning only dimensions receives a fabricated &quot;weight: 2.3 kg&quot; in the extraction output.<br><br>What schema design change most effectively addresses this hallucination behavior?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="100" data-opt="A" data-correct="true">
+            <input type="radio" name="q_100" value="A" onchange="selectOption(100, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Change fields that may not exist in source documents from required to optional, allowing the model to omit them</span>
+        </label>
+        
+        <label class="option-item" data-q="100" data-opt="B" data-correct="false">
+            <input type="radio" name="q_100" value="B" onchange="selectOption(100, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add explicit instructions to the prompt stating &quot;only extract information explicitly stated in the document; use placeholder text for missing values&quot;</span>
+        </label>
+        
+        <label class="option-item" data-q="100" data-opt="C" data-correct="false">
+            <input type="radio" name="q_100" value="C" onchange="selectOption(100, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Add a &quot;confidence&quot; field alongside each specification where the model self-reports its certainty, then filter out low-confidence extractions</span>
+        </label>
+        
+        <label class="option-item" data-q="100" data-opt="D" data-correct="false">
+            <input type="radio" name="q_100" value="D" onchange="selectOption(100, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Implement semantic validation that verifies each extracted value appears in or can be inferred from the source document text</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(100)" id="btn-q100">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q100"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q100" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Kiểm thử cho thấy khi tài liệu nguồn thiếu một số thông số kỹ thuật, mô hình tự bịa ra các giá trị nghe có vẻ hợp lý để đáp ứng các trường bắt buộc (required fields) trong schema của bạn. Ví dụ, một tài liệu chỉ nêu kích thước lại nhận giá trị bịa đặt &quot;weight: 2.3 kg&quot; trong kết quả trích xuất.<br><br>Thay đổi thiết kế schema nào giải quyết hiệu quả nhất hành vi ảo giác (hallucination) này?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Chuyển các trường có thể không tồn tại trong tài liệu nguồn từ bắt buộc (required) sang tùy chọn (optional), cho phép mô hình bỏ qua chúng <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Thêm chỉ dẫn rõ ràng vào prompt nêu &quot;chỉ trích xuất thông tin được nêu tường minh trong tài liệu; dùng văn bản giữ chỗ (placeholder) cho các giá trị bị thiếu&quot;</li><li><strong>C.</strong> Thêm trường &quot;confidence&quot; bên cạnh mỗi thông số để mô hình tự báo cáo mức độ chắc chắn, sau đó lọc bỏ các trích xuất độ tin cậy thấp</li><li><strong>D.</strong> Triển khai xác thực ngữ nghĩa để kiểm tra xem mỗi giá trị trích xuất có xuất hiện hoặc có thể suy ra từ văn bản nguồn hay không</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Nguyên nhân gốc rễ từ thiết kế schema là đánh dấu `required` cho những thông số không phải tài liệu nào cũng có, ép mô hình phải sinh giá trị giả để vượt qua kiểm tra schema. Chuyển các trường này sang `optional` cho phép mô hình bỏ qua hợp lệ khi thiếu dữ liệu.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Đây là thay đổi ở prompt và việc chèn placeholder text làm bẩn dữ liệu cấu trúc thay vì sửa thiết kế schema.</li><li>C sai: Trường confidence tự đánh giá không loại bỏ áp lực bịa giá trị cho trường `required` và mô hình vẫn có thể gán điểm tự tin cao cho giá trị bịa.</li><li>D sai: Xác thực ngữ nghĩa là lớp kiểm tra hậu xử lý bên ngoài, không phải thay đổi thiết kế schema để ngăn chặn việc bịa dữ liệu ngay từ lúc sinh.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    </main>
+
+    <footer>
+        Anthropic CCA-F Practice Set · Trọn bộ Câu 81–100 (Lesson 5 · 1/20 – 20/20) · Hỗ trợ tự luyện tập &amp; ôn thi
+    </footer>
+</div>
+
+<script>
+const userAnswers = {};
+const totalQuestions = 20;
+
+function selectOption(qnum, selected, correct) {
+    userAnswers[qnum] = { selected, correct, isCorrect: selected === correct };
+    const items = document.querySelectorAll(`.option-item[data-q="${qnum}"]`);
+    items.forEach(item => {
+        item.classList.remove('selected-correct', 'selected-wrong', 'reveal-correct');
+        const opt = item.getAttribute('data-opt');
+        if (opt === selected) {
+            if (selected === correct) {
+                item.classList.add('selected-correct');
+            } else {
+                item.classList.add('selected-wrong');
+            }
+        } else if (opt === correct && selected !== correct) {
+            item.classList.add('reveal-correct');
+        }
+    });
+
+    const pill = document.getElementById(`status-q${qnum}`);
+    const fb = document.getElementById(`fb-q${qnum}`);
+    const chip = document.getElementById(`nav-q${qnum}`);
+
+    pill.classList.remove('correct', 'wrong');
+    chip.classList.remove('done-correct', 'done-wrong');
+
+    if (selected === correct) {
+        pill.textContent = `Đúng (${selected})`;
+        pill.classList.add('correct');
+        fb.style.color = '#15803d';
+        fb.textContent = `✓ Chính xác! Đáp án đúng là ${correct}.`;
+        chip.classList.add('done-correct');
+    } else {
+        pill.textContent = `Sai (Chọn ${selected} · Đúng ${correct})`;
+        pill.classList.add('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = `✗ Chưa đúng. Bạn chọn ${selected}, đáp án đúng là ${correct}.`;
+        chip.classList.add('done-wrong');
+    }
+
+    updateStats();
+}
+
+function updateStats() {
+    const answered = Object.keys(userAnswers).length;
+    const correctCount = Object.values(userAnswers).filter(x => x.isCorrect).length;
+    document.getElementById('statsBar').innerHTML = `Đã trả lời: <strong>${answered} / ${totalQuestions}</strong> câu · Đúng: <strong>${correctCount}</strong> câu`;
+}
+
+function toggleAnswer(qnum) {
+    const panel = document.getElementById(`panel-q${qnum}`);
+    const btn = document.getElementById(`btn-q${qnum}`);
+    const isHidden = panel.style.display === 'none';
+    panel.style.display = isHidden ? 'block' : 'none';
+    btn.textContent = isHidden ? '▼ Ẩn bản dịch & Giải thích đáp án' : '▶ Xem bản dịch & Giải thích đáp án';
+}
+
+function toggleAllAnswers(show) {
+    document.querySelectorAll('.answer-panel').forEach(panel => {
+        panel.style.display = show ? 'block' : 'none';
+    });
+    document.querySelectorAll('.btn-toggle').forEach(btn => {
+        btn.textContent = show ? '▼ Ẩn bản dịch & Giải thích đáp án' : '▶ Xem bản dịch & Giải thích đáp án';
+    });
+}
+
+function resetSelections() {
+    for (const key in userAnswers) delete userAnswers[key];
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected-correct', 'selected-wrong', 'reveal-correct');
+    });
+    document.querySelectorAll('.status-pill').forEach(pill => {
+        pill.textContent = 'Chưa chọn';
+        pill.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.quick-feedback').forEach(fb => fb.textContent = '');
+    document.querySelectorAll('.nav-chip').forEach(chip => chip.classList.remove('done-correct', 'done-wrong'));
+    updateStats();
+}
+
+function filterQuestions() {
+    const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+    document.querySelectorAll('.question-card').forEach(card => {
+        const hay = card.getAttribute('data-search') || '';
+        card.style.display = (!kw || hay.includes(kw)) ? 'block' : 'none';
+    });
+}
+</script>
+</body>
+</html>
